@@ -4,5 +4,6 @@ __pycache__/
 .env
 instance/*.db
 static/certificates/*.html
+static/certificates/*.pdf
 !static/certificates/.gitkeep
 .DS_Store
