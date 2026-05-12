@@ -1,0 +1,201 @@
+%!Adobe-FontList 1.24
+%Locale:0x409
+
+%BeginFont
+Handler:DirectoryHandler
+FontType:TrueType
+FontName:Amsterdam-FourSlant_ttf
+FamilyName:Amsterdam
+StyleName:Four Slant_ttf
+FullName:Amsterdam Four Slant_ttf
+MenuName:Amsterdam Four Slant_ttf
+StyleBits:0
+WritingScript:Roman
+OutlineFileName:C:\Apps\certificates\Font\AmsterdamFourSlantTtf-4B4yl.ttf
+DataFormat:sfntData
+hasSVG:no
+hasCOLR:no
+VariableFontType:NonVariableFont
+FileLength:96536
+FileModTime:1751019754
+WeightClass:400
+WidthClass:5
+AngleClass:0
+NameArray:0,Mac,4,Amsterdam Four Slant_ttf
+NameArray:0,Win,1,Amsterdam Four Slant_ttf
+NameArray:0,Win,16,Amsterdam
+%EndFont
+
+%BeginFont
+Handler:DirectoryHandler
+FontType:TrueType
+FontName:Amsterdam-Four_ttf
+FamilyName:Amsterdam
+StyleName:Four_ttf
+FullName:Amsterdam Four_ttf
+MenuName:Amsterdam Four_ttf
+StyleBits:0
+WritingScript:Roman
+OutlineFileName:C:\Apps\certificates\Font\AmsterdamFourTtf-owMx4.ttf
+DataFormat:sfntData
+hasSVG:no
+hasCOLR:no
+VariableFontType:NonVariableFont
+FileLength:95120
+FileModTime:1751019754
+WeightClass:400
+WidthClass:5
+AngleClass:0
+NameArray:0,Mac,4,Amsterdam Four_ttf
+NameArray:0,Win,1,Amsterdam Four_ttf
+NameArray:0,Win,16,Amsterdam
+%EndFont
+
+%BeginFont
+Handler:DirectoryHandler
+FontType:TrueType
+FontName:Amsterdam-One
+FamilyName:Amsterdam
+StyleName:One
+FullName:Amsterdam One
+MenuName:Amsterdam One
+StyleBits:0
+WritingScript:Roman
+OutlineFileName:C:\Apps\certificates\Font\AmsterdamOne.ttf
+DataFormat:sfntData
+hasSVG:no
+hasCOLR:no
+VariableFontType:NonVariableFont
+FileLength:117876
+FileModTime:1751019754
+WeightClass:400
+WidthClass:5
+AngleClass:0
+NameArray:0,Win,1,Amsterdam One
+NameArray:0,Win,16,Amsterdam
+%EndFont
+
+%BeginFont
+Handler:DirectoryHandler
+FontType:TrueType
+FontName:Amsterdam-OneSlant
+FamilyName:Amsterdam
+StyleName:One Slant
+FullName:Amsterdam One Slant
+MenuName:Amsterdam One Slant
+StyleBits:0
+WritingScript:Roman
+OutlineFileName:C:\Apps\certificates\Font\AmsterdamOneSlant-0WglP.ttf
+DataFormat:sfntData
+hasSVG:no
+hasCOLR:no
+VariableFontType:NonVariableFont
+FileLength:121100
+FileModTime:1751019754
+WeightClass:400
+WidthClass:5
+AngleClass:0
+NameArray:0,Win,1,Amsterdam One Slant
+NameArray:0,Win,16,Amsterdam
+%EndFont
+
+%BeginFont
+Handler:DirectoryHandler
+FontType:TrueType
+FontName:Amsterdam-ThreeSlant
+FamilyName:Amsterdam
+StyleName:Three Slant
+FullName:Amsterdam Three Slant
+MenuName:Amsterdam Three Slant
+StyleBits:0
+WritingScript:Roman
+OutlineFileName:C:\Apps\certificates\Font\AmsterdamThreeSlant-axaym.ttf
+DataFormat:sfntData
+hasSVG:no
+hasCOLR:no
+VariableFontType:NonVariableFont
+FileLength:97436
+FileModTime:1751019754
+WeightClass:400
+WidthClass:5
+AngleClass:0
+NameArray:0,Mac,4,Amsterdam Three Slant
+NameArray:0,Win,1,Amsterdam Three Slant
+NameArray:0,Win,16,Amsterdam
+%EndFont
+
+%BeginFont
+Handler:DirectoryHandler
+FontType:TrueType
+FontName:Amsterdam-ThreeSlant_ttf
+FamilyName:Amsterdam
+StyleName:Three Slant_ttf
+FullName:Amsterdam Three Slant_ttf
+MenuName:Amsterdam Three Slant_ttf
+StyleBits:0
+WritingScript:Roman
+OutlineFileName:C:\Apps\certificates\Font\AmsterdamThreeSlantTtf-WyJVG.ttf
+DataFormat:sfntData
+hasSVG:no
+hasCOLR:no
+VariableFontType:NonVariableFont
+FileLength:99568
+FileModTime:1751019754
+WeightClass:400
+WidthClass:5
+AngleClass:0
+NameArray:0,Mac,4,Amsterdam Three Slant_ttf
+NameArray:0,Win,1,Amsterdam Three Slant_ttf
+NameArray:0,Win,16,Amsterdam
+%EndFont
+
+%BeginFont
+Handler:DirectoryHandler
+FontType:TrueType
+FontName:Amsterdam-TwoSlant_ttf
+FamilyName:Amsterdam
+StyleName:Two Slant_ttf
+FullName:Amsterdam Two Slant_ttf
+MenuName:Amsterdam Two Slant_ttf
+StyleBits:0
+WritingScript:Roman
+OutlineFileName:C:\Apps\certificates\Font\AmsterdamTwoSlantTtf-EapXj.ttf
+DataFormat:sfntData
+hasSVG:no
+hasCOLR:no
+VariableFontType:NonVariableFont
+FileLength:104020
+FileModTime:1751019754
+WeightClass:400
+WidthClass:5
+AngleClass:0
+NameArray:0,Mac,4,Amsterdam Two Slant_ttf
+NameArray:0,Win,1,Amsterdam Two Slant_ttf
+NameArray:0,Win,16,Amsterdam
+%EndFont
+
+%BeginFont
+Handler:DirectoryHandler
+FontType:TrueType
+FontName:Amsterdam-Two_ttf
+FamilyName:Amsterdam
+StyleName:Two_ttf
+FullName:Amsterdam Two_ttf
+MenuName:Amsterdam Two_ttf
+StyleBits:0
+WritingScript:Roman
+OutlineFileName:C:\Apps\certificates\Font\AmsterdamTwoTtf-OVMEe.ttf
+DataFormat:sfntData
+hasSVG:no
+hasCOLR:no
+VariableFontType:NonVariableFont
+FileLength:101040
+FileModTime:1751019754
+WeightClass:400
+WidthClass:5
+AngleClass:0
+NameArray:0,Mac,4,Amsterdam Two_ttf
+NameArray:0,Win,1,Amsterdam Two_ttf
+NameArray:0,Win,16,Amsterdam
+%EndFont
+

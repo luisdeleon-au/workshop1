@@ -1,0 +1,2893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Storytelling with Excel - Titanic Dashboard Workshop</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="titanic.css" rel="stylesheet">
+    <link href="scrollnav.css" rel="stylesheet">
+    <link href="enhancements.css" rel="stylesheet">
+    <style>
+        /* Language Toggle Styles */
+        .language-toggle {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            gap: 5px;
+            background: rgba(46, 134, 171, 0.95);
+            padding: 8px 12px;
+            border-radius: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .language-toggle .lang-btn {
+            padding: 6px 14px;
+            border: none;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+        .language-toggle .lang-btn.active {
+            background: white;
+            color: #2E86AB;
+        }
+        .language-toggle .lang-btn:hover:not(.active) {
+            background: rgba(255,255,255,0.4);
+        }
+        @media (max-width: 768px) {
+            .language-toggle {
+                top: auto;
+                bottom: 80px;
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Language Toggle -->
+    <div class="language-toggle">
+        <button class="lang-btn active" id="btn-en" onclick="setLanguage('en')">EN</button>
+        <button class="lang-btn" id="btn-es" onclick="setLanguage('es')">ES</button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="workshop-nav">
+        <div class="nav-container">
+             <!-- Logo -->
+            <img src="/img/aulogo.png" alt="Atlantis University" class="nav-logo">
+            <h1 class="nav-title" data-i18n="nav_title">Titanic Dashboard Workshop</h1>
+           <!-- <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+            <span class="timer" id="workshopTimer">00:00:00</span> -->
+        </div>
+    </nav>
+
+    <!-- Module Progress Tracker -->
+    <div class="progress-tracker-top">
+        <div class="tracker-container">
+            <div class="module-progress-horizontal">
+                <div class="progress-item" data-module="1">
+                    <span class="progress-icon">○</span>
+                    <span class="progress-label" data-i18n="progress_intro">Introduction</span>
+                </div>
+                <div class="progress-item" data-module="2">
+                    <span class="progress-icon">○</span>
+                    <span class="progress-label" data-i18n="progress_cleaning">Data Cleaning</span>
+                </div>
+                <div class="progress-item" data-module="3">
+                    <span class="progress-icon">○</span>
+                    <span class="progress-label" data-i18n="progress_pivot">Pivot Tables</span>
+                </div>
+                <div class="progress-item" data-module="4">
+                    <span class="progress-icon">○</span>
+                    <span class="progress-label" data-i18n="progress_viz">Visualization</span>
+                </div>
+                <div class="progress-item" data-module="5">
+                    <span class="progress-icon">○</span>
+                    <span class="progress-label" data-i18n="progress_dashboard">Dashboard</span>
+                </div>
+                <div class="progress-item" data-module="6">
+                    <span class="progress-icon">○</span>
+                    <span class="progress-label" data-i18n="progress_story">Storytelling</span>
+                </div>
+            </div>
+            <div class="completion-status">
+                <span class="completion-percent">0%</span>
+                <span class="completion-text" data-i18n="complete">Complete</span>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Enhanced Scroll Navigation Widget -->
+    <div class="scroll-widget" id="scrollWidget">
+        <button class="scroll-btn top" id="scrollTop" data-tooltip="Scroll to Top" aria-label="Scroll to top">
+            <i class="fas fa-chevron-up"></i>
+        </button>
+        <button class="scroll-btn bottom" id="scrollBottom" data-tooltip="Scroll to Bottom" aria-label="Scroll to bottom">
+            <i class="fas fa-chevron-down"></i>
+        </button>
+    </div>
+
+    <!-- Enhanced Scroll Progress Indicator -->
+    <div class="scroll-progress" id="scrollProgress">
+        <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1 data-i18n="hero_title">Data Storytelling with Excel</h1>
+            <h2 data-i18n="hero_subtitle">Building an Interactive Titanic Dashboard</h2>
+            <p class="duration" data-i18n="hero_duration">Duration: 3.5 Hours | Individual Hands-on Workshop</p>
+            <button class="btn-primary" onclick="startWorkshop()" data-i18n="hero_start">Start Workshop</button>
+        </div>
+    </header>
+
+    <!-- Resume Banner (populated by enhancements.js) -->
+    <div class="resume-banner hidden" id="resumeBanner"></div>
+
+    <!-- Quick Poll Section -->
+    <section id="quickPoll" class="poll-section hidden">
+        <div class="container">
+            <h2 data-i18n="poll_title">🎯 Opening Challenge: Test Your Assumptions</h2>
+            <p class="section-intro" data-i18n="poll_intro">Before we dive into the data, let's test your intuitions about the Titanic disaster.</p>
+
+            <div class="poll-container">
+                <div class="poll-question" data-question="1">
+                    <h3 data-i18n="poll_q1">Statement 1: "More men survived than women"</h3>
+                    <div class="poll-options">
+                        <button class="poll-btn" onclick="votePoll(1, 'true')" data-i18n="true">True</button>
+                        <button class="poll-btn" onclick="votePoll(1, 'false')" data-i18n="false">False</button>
+                    </div>
+                    <div class="poll-result hidden" id="pollResult1"></div>
+                </div>
+
+                <div class="poll-question" data-question="2">
+                    <h3 data-i18n="poll_q2">Statement 2: "First-class passengers had the highest survival rate"</h3>
+                    <div class="poll-options">
+                        <button class="poll-btn" onclick="votePoll(2, 'true')" data-i18n="true">True</button>
+                        <button class="poll-btn" onclick="votePoll(2, 'false')" data-i18n="false">False</button>
+                    </div>
+                    <div class="poll-result hidden" id="pollResult2"></div>
+                </div>
+
+                <div class="poll-question" data-question="3">
+                    <h3 data-i18n="poll_q3">Statement 3: "Age was the strongest predictor of survival"</h3>
+                    <div class="poll-options">
+                        <button class="poll-btn" onclick="votePoll(3, 'true')" data-i18n="true">True</button>
+                        <button class="poll-btn" onclick="votePoll(3, 'false')" data-i18n="false">False</button>
+                    </div>
+                    <div class="poll-result hidden" id="pollResult3"></div>
+                </div>
+            </div>
+
+            <div class="motivation-box">
+                <p data-i18n="poll_mission">🔍 <strong>Your Mission:</strong> By the end of this workshop, you'll use real data to discover the truth behind these statements and build an interactive dashboard that tells the complete story.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learning Objectives -->
+    <section class="objectives">
+        <div class="container">
+            <h2 data-i18n="objectives_title">🎯 Learning Objectives</h2>
+            <div class="objectives-grid">
+                <div class="objective-card">
+                    <span class="objective-icon">🧹</span>
+                    <h3 data-i18n="obj_cleaning_title">Data Cleaning</h3>
+                    <p data-i18n="obj_cleaning_desc">Import, clean, and prepare messy real-world data for analysis</p>
+                </div>
+                <div class="objective-card">
+                    <span class="objective-icon">📊</span>
+                    <h3 data-i18n="obj_pivot_title">Pivot Mastery</h3>
+                    <p data-i18n="obj_pivot_desc">Create powerful pivot tables and charts for instant insights</p>
+                </div>
+                <div class="objective-card">
+                    <span class="objective-icon">🎨</span>
+                    <h3 data-i18n="obj_dashboard_title">Dashboard Design</h3>
+                    <p data-i18n="obj_dashboard_desc">Build professional, interactive dashboards with slicers</p>
+                </div>
+                <div class="objective-card">
+                    <span class="objective-icon">📖</span>
+                    <h3 data-i18n="obj_story_title">Data Storytelling</h3>
+                    <p data-i18n="obj_story_desc">Transform numbers into compelling business narratives</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Materials Section -->
+    <section class="materials">
+        <div class="container">
+            <h2 data-i18n="materials_title">📁 Workshop Materials</h2>
+            <div class="download-grid">
+                <a href="titanic.csv" class="download-card">
+                    <span class="file-icon">📄</span>
+                    <h4 data-i18n="materials_csv_title">Titanic Dataset (CSV)</h4>
+                    <p data-i18n="materials_csv_desc">The original messy dataset</p>
+                    <span class="download-btn" data-i18n="download_csv">Download CSV</span>
+                </a>
+                <a href="quick_reference.html" class="download-card" target="_blank">
+                    <span class="file-icon">🎯</span>
+                    <h4 data-i18n="materials_ref_title">Quick Reference</h4>
+                    <p data-i18n="materials_ref_desc">Shortcuts and formulas cheat sheet</p>
+                    <span class="download-btn" data-i18n="download_pdf">Download PDF</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Workshop Content -->
+    <main class="workshop-content">
+
+        <!-- Module 1: Introduction & Setup -->
+        <section class="module" id="module1">
+            <div class="container">
+                <div class="module-header">
+                    <span class="module-number" data-i18n="module">Module 1</span>
+                    <h2 data-i18n="m1_title">Welcome & The Titanic Story</h2>
+                    <span class="module-time" data-i18n="m1_time">15 minutes</span>
+                </div>
+
+                <div class="story-intro">
+                    <h3 data-i18n="m1_scene_title">🚢 Setting the Scene</h3>
+                    <p class="narrative" data-i18n="m1_narrative1">It's April 15, 1912. The "unsinkable" RMS Titanic has just struck an iceberg. In the chaos that follows, some passengers will survive while others won't. But who? And why?</p>
+                    <p class="narrative" data-i18n="m1_narrative2">You've been hired as a data analyst to investigate the factors that influenced survival. Your findings will be used to improve maritime safety regulations.</p>
+                </div>
+
+                <div class="activity-box">
+                    <h4 data-i18n="m1_preview_title">📊 Data Preview</h4>
+                    <p data-i18n="m1_preview_desc">Here's a sample of the Titanic dataset you'll be working with:</p>
+                    <div class="data-preview-container">
+                        <table class="data-preview-table">
+                            <thead>
+                                <tr>
+                                    <th>PassengerId</th>
+                                    <th>Survived</th>
+                                    <th>Pclass</th>
+                                    <th>Name</th>
+                                    <th>Sex</th>
+                                    <th>Age</th>
+                                    <th>SibSp</th>
+                                    <th>Parch</th>
+                                    <th>Ticket</th>
+                                    <th>Fare</th>
+                                    <th>Cabin</th>
+                                    <th>Embarked</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>0</td>
+                                    <td>3</td>
+                                    <td>Braund, Mr. Owen Harris</td>
+                                    <td>male</td>
+                                    <td>22</td>
+                                    <td>1</td>
+                                    <td>0</td>
+                                    <td>A/5 21171</td>
+                                    <td>7.25</td>
+                                    <td></td>
+                                    <td>S</td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>1</td>
+                                    <td>1</td>
+                                    <td>Cumings, Mrs. John Bradley</td>
+                                    <td>female</td>
+                                    <td>38</td>
+                                    <td>1</td>
+                                    <td>0</td>
+                                    <td>PC 17599</td>
+                                    <td>71.28</td>
+                                    <td>C85</td>
+                                    <td>C</td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>1</td>
+                                    <td>3</td>
+                                    <td>Heikkinen, Miss. Laina</td>
+                                    <td>female</td>
+                                    <td>26</td>
+                                    <td>0</td>
+                                    <td>0</td>
+                                    <td>STON/O2. 3101282</td>
+                                    <td>7.93</td>
+                                    <td></td>
+                                    <td>S</td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td>1</td>
+                                    <td>1</td>
+                                    <td>Futrelle, Mrs. Jacques Heath</td>
+                                    <td>female</td>
+                                    <td>35</td>
+                                    <td>1</td>
+                                    <td>0</td>
+                                    <td>113803</td>
+                                    <td>53.1</td>
+                                    <td>C123</td>
+                                    <td>S</td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td>0</td>
+                                    <td>3</td>
+                                    <td>Allen, Mr. William Henry</td>
+                                    <td>male</td>
+                                    <td></td>
+                                    <td>0</td>
+                                    <td>0</td>
+                                    <td>373450</td>
+                                    <td>8.05</td>
+                                    <td></td>
+                                    <td>S</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p class="data-note" data-i18n="m1_data_note">📌 <strong>Note:</strong> Notice the missing values in Age (row 5) and Cabin (multiple rows) - you'll need to handle these!</p>
+                    </div>
+                </div>
+
+                <!-- FEATURE: Interactive Data Explorer -->
+                <div class="feat-section">
+                    <h3>🔍 <span>Live Data Explorer</span> <span class="feat-badge">NEW</span></h3>
+                    <p class="feat-lead">Filter and sort the full 891-passenger dataset directly in your browser. This is what your Excel sheet will look like once cleaned — use it to spot patterns before you start.</p>
+                    <div class="data-explorer" id="dataExplorer"></div>
+                </div>
+
+                <!-- FEATURE: Per-module notes -->
+                <div class="notes-card" id="notes-module1"></div>
+
+                <div class="demo-section">
+                    <h3 data-i18n="m1_columns_title">📊 Understanding the Columns</h3>
+                    <p data-i18n="m1_columns_desc">Each column in our dataset tells part of the story:</p>
+                    <div class="column-grid">
+                        <div class="column-item">
+                            <code class="fs-5">PassengerId</code>
+                            <span data-i18n="col_passengerid">Unique identifier</span>
+                        </div>
+                        <div class="column-item">
+                            <code class="fs-5">Survived</code>
+                            <span data-i18n="col_survived">0 = No, 1 = Yes</span>
+                        </div>
+                        <div class="column-item">
+                            <code class="fs-5">Pclass</code>
+                            <span data-i18n="col_pclass">Ticket class (1, 2, 3)</span>
+                        </div>
+                        <div class="column-item">
+                            <code class="fs-5">Name</code>
+                            <span data-i18n="col_name">Passenger name</span>
+                        </div>
+                        <div class="column-item">
+                            <code class="fs-5">Sex</code>
+                            <span data-i18n="col_sex">Gender</span>
+                        </div>
+                        <div class="column-item">
+                            <code class="fs-5">Age</code>
+                            <span data-i18n="col_age">Age in years</span>
+                        </div>
+                        <div class="column-item">
+                            <code class="fs-5">SibSp</code>
+                            <span data-i18n="col_sibsp">Siblings/Spouses aboard</span>
+                        </div>
+                        <div class="column-item">
+                            <code class="fs-5">Parch</code>
+                            <span data-i18n="col_parch">Parents/Children aboard</span>
+                        </div>
+                        <div class="column-item">
+                            <code class="fs-5">Fare</code>
+                            <span data-i18n="col_fare">Ticket price</span>
+                        </div>
+                        <div class="column-item">
+                            <code class="fs-5">Embarked</code>
+                            <span data-i18n="col_embarked">Port (C, Q, S)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="business-bridge">
+                    <h4 data-i18n="business_context">💼 Business Context</h4>
+                    <p data-i18n="m1_business_intro">This dataset structure mirrors real business data:</p>
+                    <ul>
+                        <li data-i18n="m1_business_sales"><strong>Sales Data:</strong> CustomerID, Purchase, Product Class, Demographics</li>
+                        <li data-i18n="m1_business_hr"><strong>HR Data:</strong> EmployeeID, Retained, Department, Age, Salary</li>
+                        <li data-i18n="m1_business_marketing"><strong>Marketing Data:</strong> CampaignID, Converted, Channel, Budget</li>
+                    </ul>
+                </div>
+
+                <div class="checkpoint">
+                    <h4 data-i18n="checkpoint1_title">✅ Checkpoint 1: Module Complete!</h4>
+                    <div class="progress-check">
+                        <label><input type="checkbox"> <span data-i18n="check1_1">Understood the dataset structure</span></label>
+                        <label><input type="checkbox"> <span data-i18n="check1_2">Downloaded the Titanic CSV file</span></label>
+                        <label><input type="checkbox"> <span data-i18n="check1_3">Ready to start data cleaning</span></label>
+                    </div>
+                </div>
+
+                <!-- FEATURE: Knowledge Check Quiz -->
+                <div class="quiz-card" id="quiz-module1"></div>
+            </div>
+        </section>
+
+        <!-- Module 2: Data Detective Challenge -->
+        <section class="module" id="module2">
+            <div class="container">
+                <div class="module-header">
+                    <span class="module-number" data-i18n="module">Module 2</span>
+                    <h2 data-i18n="m2_title">Data Detective Challenge</h2>
+                    <span class="module-time" data-i18n="m2_time">40 minutes</span>
+                </div>
+
+                <div class="challenge-box">
+                    <h3 data-i18n="m2_investigation_title">🔍 Your First Investigation</h3>
+                    <p data-i18n="m2_investigation_desc">Before we clean the data, let's learn to spot issues independently. You have 5 minutes to explore the raw data.</p>
+
+                    <div class="important-step">
+                        <h4 data-i18n="m2_important_title">⚠️ IMPORTANT FIRST STEP: Convert CSV to Excel</h4>
+                        <div class="conversion-steps">
+                            <ol>
+                                <li><strong data-i18n="m2_convert_step1_title">Open the downloaded titanic_raw.csv file:</strong>
+                                    <ul>
+                                        <li data-i18n="m2_convert_step1_a">Double-click the CSV file (it will open in Excel)</li>
+                                        <li data-i18n="m2_convert_step1_b">Or right-click → Open with → Excel</li>
+                                    </ul>
+                                </li>
+                                <li><strong data-i18n="m2_convert_step2_title">Immediately save as Excel format:</strong>
+                                    <ul>
+                                        <li data-i18n="m2_convert_step2_a">Go to <strong>File → Save As</strong></li>
+                                        <li data-i18n="m2_convert_step2_b">Choose location (your workshop folder)</li>
+                                        <li data-i18n="m2_convert_step2_c">Change "Save as type" to <strong>Excel Workbook (*.xlsx)</strong></li>
+                                        <li data-i18n="m2_convert_step2_d">Name it: <strong>titanic_workshop.xlsx</strong></li>
+                                        <li data-i18n="m2_convert_step2_e">Click Save</li>
+                                    </ul>
+                                </li>
+                                <li><strong data-i18n="m2_convert_step3_title">Why this matters:</strong>
+                                    <ul>
+                                        <li data-i18n="m2_convert_step3_a">CSV files don't support multiple sheets (needed for pivot tables)</li>
+                                        <li data-i18n="m2_convert_step3_b">Excel features like slicers require .xlsx format</li>
+                                        <li data-i18n="m2_convert_step3_c">Formatting and formulas are better preserved in Excel format</li>
+                                    </ul>
+                                </li>
+                            </ol>
+                            <div class="excel-tip">
+                                <strong data-i18n="m2_critical_warning">🚨 Critical:</strong> <span data-i18n="m2_critical_text">If you skip this step, you won't be able to create pivot tables on new sheets or add slicers later! Always work in .xlsx format, not .csv.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="worksheet">
+                        <h4 data-i18n="m2_checklist_title">Data Quality Checklist</h4>
+                        <div class="checklist-grid">
+                            <div class="checklist-item">
+                                <h5 data-i18n="m2_missing_title">Missing Values Found In:</h5>
+                                <textarea data-i18n-placeholder="m2_missing_placeholder" placeholder="List columns with missing data..."></textarea>
+                            </div>
+                            <div class="checklist-item">
+                                <h5 data-i18n="m2_inconsistent_title">Inconsistent Formats In:</h5>
+                                <textarea data-i18n-placeholder="m2_inconsistent_placeholder" placeholder="Note any formatting issues..."></textarea>
+                            </div>
+                            <div class="checklist-item">
+                                <h5 data-i18n="m2_outliers_title">Outliers or Odd Values:</h5>
+                                <textarea data-i18n-placeholder="m2_outliers_placeholder" placeholder="Anything look suspicious?"></textarea>
+                            </div>
+                            <div class="checklist-item">
+                                <h5 data-i18n="m2_unnecessary_title">Columns We Might Not Need:</h5>
+                                <textarea data-i18n-placeholder="m2_unnecessary_placeholder" placeholder="Which columns won't help our analysis?"></textarea>
+                            </div>
+                        </div>
+                        <button class="btn-secondary" onclick="checkYourWork()" data-i18n="check_work_btn">Check Your Work</button>
+                    </div>
+                </div>
+
+                <div class="step-by-step">
+                    <h3 data-i18n="m2_cleaning_title">🧹 Data Cleaning Workshop</h3>
+
+                    <div class="step">
+                        <div class="step-header">
+                            <span class="step-number" data-i18n="step">Step 1</span>
+                            <h4 data-i18n="m2_step1_title">Remove Unnecessary Columns</h4>
+                        </div>
+                        <div class="step-content">
+                            <p data-i18n="m2_step1_desc">Delete these columns that won't help our survival analysis:</p>
+                            <ul>
+                                <li data-i18n="m2_step1_col1"><code>Name</code> - Column D - Too unique, no analytical value</li>
+                                <li data-i18n="m2_step1_col2"><code>Ticket</code> - Column I (will be H after Name is deleted)</li>
+                                <li data-i18n="m2_step1_col3"><code>Cabin</code> - Column K (will be I after previous deletions)</li>
+                            </ul>
+                            <div class="excel-instructions">
+                                <h5 data-i18n="excel_steps">📋 Detailed Excel Steps:</h5>
+                                <ol>
+                                    <li><strong data-i18n="m2_step1_inst1_title">Delete Name column first:</strong>
+                                        <ul>
+                                            <li data-i18n="m2_step1_inst1_a">Click on column header <strong>D</strong> (Name)</li>
+                                            <li data-i18n="m2_step1_inst1_b">Right-click → Select <strong>"Delete"</strong></li>
+                                        </ul>
+                                    </li>
+                                    <li><strong data-i18n="m2_step1_inst2_title">Delete Ticket column (now in position H):</strong>
+                                        <ul>
+                                            <li data-i18n="m2_step1_inst2_a">After deleting Name, Ticket shifts from column I to <strong>H</strong></li>
+                                            <li data-i18n="m2_step1_inst2_b">Click column header <strong>H</strong></li>
+                                            <li data-i18n="m2_step1_inst2_c">Right-click → Delete</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong data-i18n="m2_step1_inst3_title">Delete Cabin column (now in position I):</strong>
+                                        <ul>
+                                            <li data-i18n="m2_step1_inst3_a">After previous deletions, Cabin shifts to column <strong>I</strong></li>
+                                            <li data-i18n="m2_step1_inst3_b">Click column header <strong>I</strong></li>
+                                            <li data-i18n="m2_step1_inst3_c">Right-click → Delete</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong data-i18n="m2_step1_inst4_title">Verify your columns after deletion:</strong>
+                                        <ul>
+                                            <li data-i18n="m2_step1_inst4_a">You should now have: A(PassengerId), B(Survived), C(Pclass), D(Sex), E(Age), F(SibSp), G(Parch), H(Fare), I(Embarked)</li>
+                                            <li data-i18n="m2_step1_inst4_b">Total of 9 columns remaining</li>
+                                        </ul>
+                                    </li>
+                                </ol>
+                            </div>
+                            <div class="excel-tip">
+                                <strong data-i18n="pro_tip">💡 Important:</strong> <span data-i18n="m2_step1_tip">Column positions shift left as you delete! Always delete from left to right to avoid confusion. After all deletions, Age should be in column E.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-header">
+                            <span class="step-number" data-i18n="step">Step 2</span>
+                            <h4 data-i18n="m2_step2_title">Handle Missing Ages</h4>
+                        </div>
+                        <div class="step-content">
+                            <p data-i18n="m2_step2_desc">Replace missing ages with the average age:</p>
+
+                            <div class="excel-instructions">
+                                <h5 data-i18n="excel_steps">📋 Detailed Excel Steps:</h5>
+                                <ol>
+                                    <li><strong data-i18n="m2_step2_inst1_title">First, calculate the average age:</strong>
+                                        <ul>
+                                            <li data-i18n="m2_step2_inst1_a">Click on any empty cell (e.g., cell K2)</li>
+                                            <li data-i18n="m2_step2_inst1_b">Type: <code>=AVERAGE(E:E)</code> (Age is now in column E after deletions)</li>
+                                            <li data-i18n="m2_step2_inst1_c">Press <kbd>Enter</kbd> - note this number (≈29.7)</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong data-i18n="m2_step2_inst2_title">Create a helper column with filled ages:</strong>
+                                        <ul>
+                                            <li data-i18n="m2_step2_inst2_a">Click on cell J1 (first empty column after Embarked)</li>
+                                            <li data-i18n="m2_step2_inst2_b">Type: <code>Age_Filled</code> as header</li>
+                                            <li data-i18n="m2_step2_inst2_c">Click on cell J2</li>
+                                            <li data-i18n="m2_step2_inst2_d">Enter formula: <code>=IF(ISBLANK(E2),29.7,E2)</code></li>
+                                            <li data-i18n="m2_step2_inst2_e">Or use dynamic average: <code>=IF(ISBLANK(E2),AVERAGE(E:E),E2)</code></li>
+                                        </ul>
+                                    </li>
+                                    <li><strong data-i18n="m2_step2_inst3_title">Copy formula down:</strong>
+                                        <ul>
+                                            <li data-i18n="m2_step2_inst3_a">Click cell J2</li>
+                                            <li data-i18n="m2_step2_inst3_b">Copy (<kbd>Ctrl+C</kbd>)</li>
+                                            <li data-i18n="m2_step2_inst3_c">Select range J3:J891</li>
+                                            <li data-i18n="m2_step2_inst3_d">Paste (<kbd>Ctrl+V</kbd>)</li>
+                                            <li data-i18n="m2_step2_inst3_e"><strong>Shortcut:</strong> Double-click the fill handle (small square at bottom-right of J2)</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong data-i18n="m2_step2_inst4_title">Replace original Age column:</strong>
+                                        <ul>
+                                            <li data-i18n="m2_step2_inst4_a">Select column J (Age_Filled)</li>
+                                            <li data-i18n="m2_step2_inst4_b">Copy (<kbd>Ctrl+C</kbd>)</li>
+                                            <li data-i18n="m2_step2_inst4_c">Click column E (Age)</li>
+                                            <li data-i18n="m2_step2_inst4_d">Paste Special → Values (<kbd>Alt+E+S+V</kbd>)</li>
+                                            <li data-i18n="m2_step2_inst4_e">Delete column J</li>
+                                        </ul>
+                                    </li>
+                                </ol>
+                            </div>
+                            <div class="excel-tip">
+                                <strong data-i18n="pro_tip">💡 Pro Tip:</strong> <span data-i18n="m2_step2_tip">After deletions, Age is in column E, not F! Always verify your column positions after making changes.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-header">
+                            <span class="step-number" data-i18n="step">Step 3</span>
+                            <h4 data-i18n="m2_step3_title">Create Age Groups</h4>
+                        </div>
+                        <div class="step-content">
+                            <p data-i18n="m2_step3_desc">Add a new column "Age_Group" with categories:</p>
+
+                            <div class="excel-instructions">
+                                <h5 data-i18n="excel_steps">📋 Detailed Excel Steps:</h5>
+                                <ol>
+                                    <li><strong data-i18n="m2_step3_inst1_title">Add column header:</strong>
+                                        <ul>
+                                            <li data-i18n="m2_step3_inst1_a">Click cell J1 (first empty column after the 9 data columns)</li>
+                                            <li data-i18n="m2_step3_inst1_b">Type: <code>Age_Group</code></li>
+                                            <li data-i18n="m2_step3_inst1_c">Press <kbd>Enter</kbd></li>
+                                        </ul>
+                                    </li>
+                                    <li><strong data-i18n="m2_step3_inst2_title">Enter the IF formula:</strong>
+                                        <ul>
+                                            <li data-i18n="m2_step3_inst2_a">Click cell J2</li>
+                                            <li data-i18n="m2_step3_inst2_b">Type exactly: <code>=IF(E2<18,"Child",IF(E2<60,"Adult","Senior"))</code></li>
+                                            <li data-i18n="m2_step3_inst2_c">Note: Using E2 because Age is now in column E</li>
+                                            <li data-i18n="m2_step3_inst2_d">Press <kbd>Enter</kbd></li>
+                                        </ul>
+                                    </li>
+                                    <li><strong data-i18n="m2_step3_inst3_title">Understanding the formula:</strong>
+                                        <ul>
+                                            <li data-i18n="m2_step3_inst3_a">If Age (E2) < 18 → "Child"</li>
+                                            <li data-i18n="m2_step3_inst3_b">Else if Age (E2) < 60 → "Adult"</li>
+                                            <li data-i18n="m2_step3_inst3_c">Else → "Senior"</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong data-i18n="m2_step3_inst4_title">Apply to all rows:</strong>
+                                        <ul>
+                                            <li data-i18n="m2_step3_inst4_a">Click cell J2</li>
+                                            <li data-i18n="m2_step3_inst4_b">Move cursor to bottom-right corner (fill handle)</li>
+                                            <li data-i18n="m2_step3_inst4_c">When cursor becomes a + sign, double-click</li>
+                                            <li data-i18n="m2_step3_inst4_d">Formula auto-fills to last row with data</li>
+                                        </ul>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-header">
+                            <span class="step-number" data-i18n="step">Step 4</span>
+                            <h4 data-i18n="m2_step4_title">Create Survival Labels</h4>
+                        </div>
+                        <div class="step-content">
+                            <p data-i18n="m2_step4_desc">Transform 0/1 into readable text:</p>
+
+                            <div class="excel-instructions">
+                                <h5 data-i18n="excel_steps">📋 Detailed Excel Steps:</h5>
+                                <ol>
+                                    <li><strong data-i18n="m2_step4_inst1_title">Add new column:</strong>
+                                        <ul>
+                                            <li data-i18n="m2_step4_inst1_a">Click cell K1 (next to Age_Group)</li>
+                                            <li data-i18n="m2_step4_inst1_b">Type: <code>Survival_Status</code></li>
+                                        </ul>
+                                    </li>
+                                    <li><strong data-i18n="m2_step4_inst2_title">Create formula:</strong>
+                                        <ul>
+                                            <li data-i18n="m2_step4_inst2_a">Click cell K2</li>
+                                            <li data-i18n="m2_step4_inst2_b">Type: <code>=IF(B2=1,"Survived","Did Not Survive")</code></li>
+                                            <li data-i18n="m2_step4_inst2_c">Note: Survived column remains in B</li>
+                                            <li data-i18n="m2_step4_inst2_d">Press <kbd>Enter</kbd></li>
+                                        </ul>
+                                    </li>
+                                    <li><strong data-i18n="m2_step4_inst3_title">Fill down:</strong>
+                                        <ul>
+                                            <li data-i18n="m2_step4_inst3_a">Double-click the fill handle in K2</li>
+                                            <li data-i18n="m2_step4_inst3_b">Or select K2:K891 and press <kbd>Ctrl+D</kbd></li>
+                                        </ul>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-header">
+                            <span class="step-number" data-i18n="step">Step 5</span>
+                            <h4 data-i18n="m2_step5_title">Create Ports of Embarkation</h4>
+                        </div>
+                        <div class="step-content">
+                            <p data-i18n="m2_step5_desc">Transform C/S/Q into readable text:</p>
+
+                            <div class="excel-instructions">
+                                <h5 data-i18n="excel_steps">📋 Detailed Excel Steps:</h5>
+                                <ol>
+                                    <li><strong data-i18n="m2_step5_inst1_title">Add new column:</strong>
+                                        <ul>
+                                            <li data-i18n="m2_step5_inst1_a">Click cell L1 (next to Survival_Status)</li>
+                                            <li data-i18n="m2_step5_inst1_b">Type: <code>Port</code></li>
+                                        </ul>
+                                    </li>
+                                    <li><strong data-i18n="m2_step5_inst2_title">Create formula:</strong>
+                                        <ul>
+                                            <li data-i18n="m2_step5_inst2_a">Click cell L2</li>
+                                            <li data-i18n="m2_step5_inst2_b">Type: <code>=IF(I2="C","Cherbourg",IF(I2="S","Southampton","Queenstown"))</code></li>
+                                            <li data-i18n="m2_step5_inst2_c">Note: Embarked column remains in I</li>
+                                            <li data-i18n="m2_step5_inst2_d">Press <kbd>Enter</kbd></li>
+                                        </ul>
+                                    </li>
+                                    <li><strong data-i18n="m2_step5_inst3_title">Fill down:</strong>
+                                        <ul>
+                                            <li data-i18n="m2_step5_inst3_a">Double-click the fill handle in L2</li>
+                                            <li data-i18n="m2_step5_inst3_b">Or select L2:L891 and press <kbd>Ctrl+D</kbd></li>
+                                        </ul>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-header">
+                            <span class="step-number" data-i18n="step">Step 6</span>
+                            <h4 data-i18n="m2_step6_title">Remove Empty Rows (Embarked)</h4>
+                        </div>
+                        <div class="step-content">
+                            <p data-i18n="m2_step6_desc">Find and remove rows with missing Embarked values:</p>
+
+                            <div class="excel-instructions">
+                                <h5 data-i18n="excel_steps">📋 Detailed Excel Steps:</h5>
+                                <ol>
+                                    <li><strong data-i18n="m2_step6_inst1_title">Apply filter:</strong>
+                                        <ul>
+                                            <li data-i18n="m2_step6_inst1_a">Select all data (<kbd>Ctrl+A</kbd>)</li>
+                                            <li data-i18n="m2_step6_inst1_b">Data tab → Filter (or <kbd>Ctrl+Shift+L</kbd>)</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong data-i18n="m2_step6_inst2_title">Filter for blanks in Embarked column:</strong>
+                                        <ul>
+                                            <li data-i18n="m2_step6_inst2_a">Click dropdown arrow in column I (Embarked)</li>
+                                            <li data-i18n="m2_step6_inst2_b">Note: Embarked is now in column I after deletions</li>
+                                            <li data-i18n="m2_step6_inst2_c">Uncheck "Select All"</li>
+                                            <li data-i18n="m2_step6_inst2_d">Check only "(Blanks)"</li>
+                                            <li data-i18n="m2_step6_inst2_e">Click OK</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong data-i18n="m2_step6_inst3_title">Delete blank rows:</strong>
+                                        <ul>
+                                            <li data-i18n="m2_step6_inst3_a">Select all visible rows (the filtered blanks)</li>
+                                            <li data-i18n="m2_step6_inst3_b">Right-click on row numbers → Delete Row</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong data-i18n="m2_step6_inst4_title">Remove filter:</strong>
+                                        <ul>
+                                            <li data-i18n="m2_step6_inst4_a">Data → Clear (or click Filter button again)</li>
+                                        </ul>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-header">
+                            <span class="step-number" data-i18n="final_check">Final Check</span>
+                            <h4 data-i18n="m2_final_title">Verify Your Column Structure</h4>
+                        </div>
+                        <div class="step-content">
+                            <p data-i18n="m2_final_desc">After all cleaning steps, your columns should be:</p>
+                            <div class="final-structure">
+                                <table class="table table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th data-i18n="column">Column</th>
+                                            <th data-i18n="content">Content</th>
+                                            <th data-i18n="data_type">Data Type</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>A</td><td>PassengerId</td><td data-i18n="type_number">Number</td></tr>
+                                        <tr><td>B</td><td>Survived</td><td data-i18n="type_01">0 or 1</td></tr>
+                                        <tr><td>C</td><td>Pclass</td><td data-i18n="type_123">1, 2, or 3</td></tr>
+                                        <tr><td>D</td><td>Sex</td><td>male/female</td></tr>
+                                        <tr><td>E</td><td>Age</td><td data-i18n="type_number_noblanks">Number (no blanks)</td></tr>
+                                        <tr><td>F</td><td>SibSp</td><td data-i18n="type_number">Number</td></tr>
+                                        <tr><td>G</td><td>Parch</td><td data-i18n="type_number">Number</td></tr>
+                                        <tr><td>H</td><td>Fare</td><td data-i18n="type_decimal">Decimal</td></tr>
+                                        <tr><td>I</td><td>Embarked</td><td>C, Q, or S</td></tr>
+                                        <tr><td>J</td><td>Age_Group</td><td>Child/Adult/Senior</td></tr>
+                                        <tr><td>K</td><td>Survival_Status</td><td>Survived/Did Not Survive</td></tr>
+                                        <tr><td>L</td><td>Port</td><td>Cherbourg/Southampton/Queenstown</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="excel-tip">
+                                <strong data-i18n="total">💡 Total:</strong> <span data-i18n="m2_final_tip">You should have 12 columns and approximately 889 rows (after removing blanks).</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checkpoint">
+                    <h4 data-i18n="checkpoint2_title">✅ Checkpoint 2: Data Cleaned!</h4>
+                    <div class="progress-check">
+                        <label><input type="checkbox"> <span data-i18n="check2_1">Removed 3 unnecessary columns</span></label>
+                        <label><input type="checkbox"> <span data-i18n="check2_2">Filled missing ages</span></label>
+                        <label><input type="checkbox"> <span data-i18n="check2_3">Created Age_Group column</span></label>
+                        <label><input type="checkbox"> <span data-i18n="check2_4">Created Survival_Status column</span></label>
+                        <label><input type="checkbox"> <span data-i18n="check2_5">Created Port of Origin column</span></label>
+                    </div>
+                </div>
+
+                <!-- FEATURE: Excel Formula Sandbox -->
+                <div class="feat-section">
+                    <h3>🧪 <span>Excel Formula Sandbox</span> <span class="feat-badge">NEW</span></h3>
+                    <p class="feat-lead">Test what your Excel formulas <em>will</em> do before you type them in Excel. Try AVERAGE, COUNTIF, IF, ISBLANK and more — all against the real 891-row Titanic dataset.</p>
+                    <div class="formula-sandbox" id="formulaSandbox"></div>
+                </div>
+
+                <!-- FEATURE: Knowledge Check Quiz -->
+                <div class="quiz-card" id="quiz-module2"></div>
+
+                <!-- FEATURE: Per-module notes -->
+                <div class="notes-card" id="notes-module2"></div>
+
+                <div class="business-bridge">
+                    <h4 data-i18n="business_context">💼 Business Context</h4>
+                    <p data-i18n="m2_business_sales"><strong>In Sales Analytics:</strong> You'd clean product names, standardize categories, handle missing prices</p>
+                    <p data-i18n="m2_business_hr"><strong>In HR Analytics:</strong> You'd categorize experience levels, standardize job titles, fill missing departments</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Module 3: Myth Busters with Pivot Tables -->
+        <section class="module" id="module3">
+            <div class="container">
+                <div class="module-header">
+                    <span class="module-number" data-i18n="module">Module 3</span>
+                    <h2 data-i18n="m3_title">Myth Busters: Exploratory Analysis</h2>
+                    <span class="module-time" data-i18n="m3_time">30 minutes</span>
+                </div>
+
+                <div class="myth-section">
+                    <h3 data-i18n="m3_myths_title">🎭 Time to Bust Some Myths!</h3>
+                    <p data-i18n="m3_myths_desc">Remember those assumptions from the beginning? Let's use pivot tables to find the truth.</p>
+
+                    <div class="myth-card">
+                        <h4 data-i18n="myth1_title">Myth #1: "More men survived than women"</h4>
+                        <div class="investigation-steps">
+                            <p><strong data-i18n="your_investigation">Your Investigation:</strong></p>
+                            <div class="excel-instructions">
+                                <h5 data-i18n="m3_pivot1_title">📋 Detailed Steps to Create Your First Pivot Table:</h5>
+                                <ol>
+                                    <li><strong data-i18n="m3_pivot1_step1_title">Select your data:</strong>
+                                        <ul>
+                                            <li data-i18n="m3_pivot1_step1_a">Click anywhere in your cleaned data</li>
+                                            <li data-i18n="m3_pivot1_step1_b">Press <kbd>Ctrl+A</kbd> to select all data</li>
+                                            <li data-i18n="m3_pivot1_step1_c">Or manually select range A1:K889</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong data-i18n="m3_pivot1_step2_title">Insert Pivot Table:</strong>
+                                        <ul>
+                                            <li data-i18n="m3_pivot1_step2_a">Go to <strong>Insert</strong> tab</li>
+                                            <li data-i18n="m3_pivot1_step2_b">Click <strong>PivotTable</strong> (far left)</li>
+                                            <li data-i18n="m3_pivot1_step2_c">In dialog box, choose "New Worksheet"</li>
+                                            <li data-i18n="m3_pivot1_step2_d">Click OK</li>
+                                            <li data-i18n="m3_pivot1_step2_e">Rename it "Gender"</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong data-i18n="m3_pivot1_step3_title">Build the Pivot:</strong>
+                                        <ul>
+                                            <li data-i18n="m3_pivot1_step3_a">In PivotTable Fields panel (right side):</li>
+                                            <li data-i18n="m3_pivot1_step3_b">Drag <code>Sex</code> to <strong>Rows</strong> area</li>
+                                            <li data-i18n="m3_pivot1_step3_c">Drag <code>Survival_Status</code> to <strong>Columns</strong> area</li>
+                                            <li data-i18n="m3_pivot1_step3_d">Drag <code>PassengerId</code> to <strong>Values</strong> area</li>
+                                            <li data-i18n="m3_pivot1_step3_e">Make sure you are using <code>Count of PassengerId</code> in the field settings</li>
+                                            <li data-i18n="m3_pivot1_step3_f">It should show "Count of PassengerId"</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong data-i18n="m3_pivot1_step4_title">Add Survival Rate Calculation:</strong>
+                                        <ul>
+                                            <li data-i18n="m3_pivot1_step4_a">Right-click any value in the pivot table</li>
+                                            <li data-i18n="m3_pivot1_step4_b">Select "Show Values As"</li>
+                                            <li data-i18n="m3_pivot1_step4_c">Choose "% of Row Total"</li>
+                                            <li data-i18n="m3_pivot1_step4_d">This shows survival percentage by gender</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong data-i18n="m3_pivot1_step5_title">Alternative: Manual Calculation:</strong>
+                                        <ul>
+                                            <li data-i18n="m3_pivot1_step5_a">Note the counts for each gender</li>
+                                            <li data-i18n="m3_pivot1_step5_b">In a cell beside the pivot, calculate:</li>
+                                            <li data-i18n="m3_pivot1_step5_c"><code>=Survived_Count/(Survived_Count+Not_Survived_Count)*100</code></li>
+                                        </ul>
+                                    </li>
+                                </ol>
+                            </div>
+                            <div class="reveal-box">
+                                <button class="btn-reveal" onclick="revealAnswer(1)" data-i18n="reveal_truth">Reveal the Truth</button>
+                                <div class="truth-content hidden" id="truth1">
+                                    <p class="truth-statement" data-i18n="truth1_statement">🚫 BUSTED! Women had a 74% survival rate vs 19% for men!</p>
+                                    <p class="truth-insight" data-i18n="truth1_insight">"Women and children first" was real.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="myth-card">
+                        <h4 data-i18n="myth2_title">Myth #2: "First-class passengers had the highest survival rate"</h4>
+                        <div class="investigation-steps">
+                            <p><strong data-i18n="your_investigation">Your Investigation:</strong></p>
+                            <div class="excel-instructions">
+                                <h5 data-i18n="m3_pivot2_title">📋 Create Your Second Pivot Table:</h5>
+                                <ol>
+                                    <li><strong data-i18n="m3_pivot2_step1_title">Create new pivot:</strong>
+                                        <ul>
+                                            <li data-i18n="m3_pivot2_step1_a">Go back to your cleaned data sheet</li>
+                                            <li data-i18n="m3_pivot2_step1_b">Select your data range again</li>
+                                            <li data-i18n="m3_pivot2_step1_c">Insert → PivotTable → New Worksheet</li>
+                                            <li data-i18n="m3_pivot2_step1_d">Click OK</li>
+                                            <li data-i18n="m3_pivot2_step1_e">Rename it "Class"</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong data-i18n="m3_pivot2_step2_title">Configure for Class Analysis:</strong>
+                                        <ul>
+                                            <li data-i18n="m3_pivot2_step2_a">Drag <code>Pclass</code> to <strong>Rows</strong></li>
+                                            <li data-i18n="m3_pivot2_step2_b">Drag <code>Survival_Status</code> to <strong>Columns</strong></li>
+                                            <li data-i18n="m3_pivot2_step2_c">Drag <code>PassengerId</code> to <strong>Values</strong></li>
+                                            <li data-i18n="m3_pivot2_step2_d">Make sure you are using <code>Count of PassengerId</code> in the field settings</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong data-i18n="m3_pivot2_step3_title">Format the Results:</strong>
+                                        <ul>
+                                            <li data-i18n="m3_pivot2_step3_a">Right-click on values → Show Values As → % of Row Total</li>
+                                            <li data-i18n="m3_pivot2_step3_b">Or create a calculated field for survival rate</li>
+                                        </ul>
+                                    </li>
+                                </ol>
+                            </div>
+                            <div class="reveal-box">
+                                <button class="btn-reveal" onclick="revealAnswer(2)" data-i18n="reveal_truth">Reveal the Truth</button>
+                                <div class="truth-content hidden" id="truth2">
+                                    <p class="truth-statement" data-i18n="truth2_statement">✅ CONFIRMED! First class: 63%, Second: 47%, Third: 24%</p>
+                                    <p class="truth-insight" data-i18n="truth2_insight">Wealth literally bought survival.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="myth-card">
+                        <h4 data-i18n="myth3_title">Myth #3: "Age was the strongest predictor of survival"</h4>
+                        <div class="investigation-steps">
+                            <p><strong data-i18n="your_investigation">Your Investigation:</strong></p>
+                            <div class="excel-instructions">
+                                <h5 data-i18n="m3_pivot3_title">📋 Create Age Group Analysis:</h5>
+                                <ol>
+                                    <li><strong data-i18n="m3_pivot3_step1_title">New pivot table:</strong>
+                                        <ul>
+                                            <li data-i18n="m3_pivot3_step1_a">Insert → PivotTable → New Worksheet</li>
+                                            <li data-i18n="m3_pivot3_step1_b">Click OK</li>
+                                            <li data-i18n="m3_pivot3_step1_c">Rename it "Age Group"</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong data-i18n="m3_pivot3_step2_title">Use Age Groups:</strong>
+                                        <ul>
+                                            <li data-i18n="m3_pivot3_step2_a">Drag <code>Age_Group</code> to <strong>Rows</strong></li>
+                                            <li data-i18n="m3_pivot3_step2_b">Drag <code>Survival_Status</code> to <strong>Columns</strong></li>
+                                            <li data-i18n="m3_pivot3_step2_c">Drag <code>PassengerId</code> to <strong>Values</strong></li>
+                                            <li data-i18n="m3_pivot3_step2_d">Make sure you are using <code>Count of PassengerId</code> in the field settings</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong data-i18n="m3_pivot3_step3_title">Calculate percentages:</strong>
+                                        <ul>
+                                            <li data-i18n="m3_pivot3_step3_a">Show Values As → % of Row Total</li>
+                                            <li data-i18n="m3_pivot3_step3_b">Compare survival rates across age groups</li>
+                                        </ul>
+                                    </li>
+                                </ol>
+                            </div>
+                            <div class="reveal-box">
+                                <button class="btn-reveal" onclick="revealAnswer(3)" data-i18n="reveal_truth">Reveal the Truth</button>
+                                <div class="truth-content hidden" id="truth3">
+                                    <p class="truth-statement" data-i18n="truth3_statement">🚫 BUSTED! Gender was stronger than age!</p>
+                                    <p class="truth-insight" data-i18n="truth3_insight">A woman in 3rd class had better odds than a man in 1st class.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="myth-card">
+                        <h4 data-i18n="myth4_title">Myth #4: "Passengers from Cherbourg had better chances of survival"</h4>
+                        <div class="investigation-steps">
+                            <p><strong data-i18n="your_investigation">Your Investigation:</strong></p>
+                            <div class="excel-instructions">
+                                <h5 data-i18n="m3_pivot4_title">📋 Create Port Origin Analysis:</h5>
+                                <ol>
+                                    <li><strong data-i18n="m3_pivot4_step1_title">New pivot table:</strong>
+                                        <ul>
+                                            <li data-i18n="m3_pivot4_step1_a">Insert → PivotTable → New Worksheet</li>
+                                            <li data-i18n="m3_pivot4_step1_b">Click OK</li>
+                                            <li data-i18n="m3_pivot4_step1_c">Rename it "Origin"</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong data-i18n="m3_pivot4_step2_title">Use Port:</strong>
+                                        <ul>
+                                            <li data-i18n="m3_pivot4_step2_a">Drag <code>Port</code> to <strong>Rows</strong></li>
+                                            <li data-i18n="m3_pivot4_step2_b">Drag <code>Survival_Status</code> to <strong>Columns</strong></li>
+                                            <li data-i18n="m3_pivot4_step2_c">Drag <code>PassengerId</code> to <strong>Values</strong></li>
+                                            <li data-i18n="m3_pivot4_step2_d">Make sure you are using <code>Count of PassengerId</code> in the field settings</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong data-i18n="m3_pivot4_step3_title">Calculate percentages:</strong>
+                                        <ul>
+                                            <li data-i18n="m3_pivot4_step3_a">Show Values As → % of Row Total</li>
+                                            <li data-i18n="m3_pivot4_step3_b">Compare survival rates across ports</li>
+                                        </ul>
+                                    </li>
+                                </ol>
+                            </div>
+                            <div class="reveal-box">
+                                <button class="btn-reveal" onclick="revealAnswer(4)" data-i18n="reveal_truth">Reveal the Truth</button>
+                                <div class="truth-content hidden" id="truth4">
+                                    <p class="truth-statement" data-i18n="truth4_statement">✅ CONFIRMED! Cherbourg passengers had the best survival rate!</p>
+                                    <p class="truth-insight" data-i18n="truth4_insight">They were disproportionately first-class, wealthier, women and children, and had better proximity to lifeboats and information.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checkpoint">
+                    <h4 data-i18n="checkpoint3_title">✅ Checkpoint 3: Pivot Tables Mastered!</h4>
+                    <div class="progress-check">
+                        <label><input type="checkbox"> <span data-i18n="check3_1">Created Gender survival pivot table</span></label>
+                        <label><input type="checkbox"> <span data-i18n="check3_2">Created Class survival pivot table</span></label>
+                        <label><input type="checkbox"> <span data-i18n="check3_3">Created Age Group pivot table</span></label>
+                        <label><input type="checkbox"> <span data-i18n="check3_4">Created Port Origin pivot table</span></label>
+                        <label><input type="checkbox"> <span data-i18n="check3_5">Calculated survival percentages</span></label>
+                    </div>
+                </div>
+
+                <!-- FEATURE: Knowledge Check Quiz -->
+                <div class="quiz-card" id="quiz-module3"></div>
+
+                <!-- FEATURE: Per-module notes -->
+                <div class="notes-card" id="notes-module3"></div>
+
+            </div>
+        </section>
+
+        <!-- Module 4: Visualization Workshop -->
+        <section class="module" id="module4">
+            <div class="container">
+                <div class="module-header">
+                    <span class="module-number" data-i18n="module">Module 4</span>
+                    <h2 data-i18n="m4_title">Data Visualization: Chart Selection Challenge</h2>
+                    <span class="module-time" data-i18n="m4_time">40 minutes</span>
+                </div>
+
+                <div class="scenario-box">
+                    <h3 data-i18n="m4_scenario_title">📈 The Ship Owner's Request</h3>
+                    <p class="scenario" data-i18n="m4_scenario_desc">The White Star Line's board of directors wants to understand what happened. They've asked specific questions. Your job: Choose the RIGHT chart for each question.</p>
+                </div>
+
+                <div class="chart-challenge">
+                    <div class="challenge-item">
+                        <h4 data-i18n="m4_q1_title">Question 1: "Show me survival rates by gender"</h4>
+                        <div class="chart-options">
+                            <label><input type="radio" name="chart1"> <span data-i18n="chart_pie">Pie Chart</span></label>
+                            <label><input type="radio" name="chart1"> <span data-i18n="chart_column">Column Chart ✓</span></label>
+                            <label><input type="radio" name="chart3"> <span data-i18n="chart_bar">Bar Chart</span></label>
+                            <label><input type="radio" name="chart1"> <span data-i18n="chart_line">Line Chart</span></label>
+                        </div>
+                        <div class="chart-reasoning">
+                            <p><strong data-i18n="why_column">Why Column Chart?</strong> <span data-i18n="m4_q1_reason">Comparing two distinct categories with percentages.</span></p>
+                        </div>
+                        <div class="build-instructions">
+                            <h5 data-i18n="build_it">Build It:</h5>
+                            <ol>
+                                <li data-i18n="m4_q1_step1">Select your Gender pivot table</li>
+                                <li data-i18n="m4_q1_step2">Select data range, including titles</li>
+                                <li data-i18n="m4_q1_step3">Do not select the Grand Total Column/Row</li>
+                                <li data-i18n="m4_q1_step4">Insert → Column Chart</li>
+                                <li data-i18n="m4_q1_step5">Format: Add data labels, title, remove gridlines</li>
+                                <li data-i18n="m4_q1_step6">Color (Optional): Blue for Male, Pink for Female (or your preference)</li>
+                                <li data-i18n="m4_q1_step7">Style (Optional): Change Chart Style</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <div class="challenge-item">
+                        <h4 data-i18n="m4_q2_title">Question 2: "How did class affect survival?"</h4>
+                        <div class="chart-options">
+                            <label><input type="radio" name="chart2"> <span data-i18n="chart_pie">Pie Chart</span></label>
+                            <label><input type="radio" name="chart2"> <span data-i18n="chart_stacked_column">Stacked Column Chart ✓</span></label>
+                            <label><input type="radio" name="chart3"> <span data-i18n="chart_bar">Bar Chart</span></label>
+                            <label><input type="radio" name="chart2"> <span data-i18n="chart_scatter">Scatter Plot</span></label>
+                        </div>
+                        <div class="chart-reasoning">
+                            <p><strong data-i18n="why_stacked_column">Why Stacked Column?</strong> <span data-i18n="m4_q2_reason">Comparing survival vs death within each class.</span></p>
+                        </div>
+                        <div class="build-instructions">
+                            <h5 data-i18n="build_it">Build It:</h5>
+                            <ol>
+                                <li data-i18n="m4_q2_step1">Select your Class pivot table</li>
+                                <li data-i18n="m4_q2_step2">Select data range, including titles</li>
+                                <li data-i18n="m4_q2_step3">Do not select the Grand Total Column/Row</li>
+                                <li data-i18n="m4_q2_step4">Insert → Column Chart → Stacked</li>
+                                <li data-i18n="m4_q2_step5">Add percentage labels</li>
+                                <li data-i18n="m4_q2_step6">Format: Add data labels, title, remove gridlines</li>
+                                <li data-i18n="m4_q2_step7">Color (Optional): Different colors for Survived/Did Not Survive</li>
+                                <li data-i18n="m4_q2_step8">Style (Optional): Change Chart Style</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <div class="challenge-item">
+                        <h4 data-i18n="m4_q3_title">Question 3: "What was the age distribution?"</h4>
+                        <div class="chart-options">
+                            <label><input type="radio" name="chart3"> <span data-i18n="chart_pie">Pie Chart</span></label>
+                            <label><input type="radio" name="chart3"> <span data-i18n="chart_stacked_column">Stacked Column Chart ✓</span></label>
+                            <label><input type="radio" name="chart3"> <span data-i18n="chart_bar">Bar Chart</span></label>
+                            <label><input type="radio" name="chart3"> <span data-i18n="chart_line">Line Chart</span></label>
+                        </div>
+                        <div class="chart-reasoning">
+                            <p><strong data-i18n="why_stacked_column">Why Stacked Column?</strong> <span data-i18n="m4_q3_reason">Comparing survival vs death within each age group.</span></p>
+                        </div>
+                        <div class="build-instructions">
+                            <h5 data-i18n="build_it">Build It:</h5>
+                            <ol>
+                                <li data-i18n="m4_q3_step1">Select your Age Group pivot table</li>
+                                <li data-i18n="m4_q3_step2">Select data range, including titles</li>
+                                <li data-i18n="m4_q3_step3">Do not select the Grand Total Column/Row</li>
+                                <li data-i18n="m4_q3_step4">Insert → Column Chart → Stacked</li>
+                                <li data-i18n="m4_q3_step5">Add percentage labels</li>
+                                <li data-i18n="m4_q3_step6">Format: Add data labels, title, remove gridlines</li>
+                                <li data-i18n="m4_q3_step7">Color (Optional): Different colors for different age groups</li>
+                                <li data-i18n="m4_q3_step8">Style (Optional): Change Chart Style</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <div class="challenge-item">
+                        <h4 data-i18n="m4_q4_title">Question 4: "What was the embarkation port distribution?"</h4>
+                        <div class="chart-options">
+                            <label><input type="radio" name="chart4"> <span data-i18n="chart_pie">Pie Chart</span></label>
+                            <label><input type="radio" name="chart4"> <span data-i18n="chart_column">Column Chart</span></label>
+                            <label><input type="radio" name="chart4"> <span data-i18n="chart_stacked_bar">Stacked Bar Chart ✓</span></label>
+                            <label><input type="radio" name="chart4"> <span data-i18n="chart_line">Line Chart</span></label>
+                        </div>
+                        <div class="chart-reasoning">
+                            <p><strong data-i18n="why_stacked_bar">Why Stacked Bar Chart?</strong> <span data-i18n="m4_q4_reason">Comparing survival vs death within each origin.</span></p>
+                        </div>
+                        <div class="build-instructions">
+                            <h5 data-i18n="build_it">Build It:</h5>
+                            <ol>
+                                <li data-i18n="m4_q4_step1">Select your Origin/Port pivot table</li>
+                                <li data-i18n="m4_q4_step2">Select data range, including titles</li>
+                                <li data-i18n="m4_q4_step3">Do not select the Grand Total Column/Row</li>
+                                <li data-i18n="m4_q4_step4">Insert → Bar → Stacked Bar</li>
+                                <li data-i18n="m4_q4_step5">Add percentage labels</li>
+                                <li data-i18n="m4_q4_step6">Format: Add data labels, title, remove gridlines</li>
+                                <li data-i18n="m4_q4_step7">Color (Optional): Different colors for ports</li>
+                                <li data-i18n="m4_q4_step8">Style (Optional): Change Chart Style</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <div class="challenge-item">
+                        <h4 data-i18n="m4_extra_title">Extra Data for Dashboard</h4>
+                        <div class="investigation-steps">
+                            <p><strong data-i18n="m4_extra_subtitle">Total Survival Rate</strong></p>
+                            <div class="excel-instructions">
+                                <h5 data-i18n="m4_extra_pivot_title">📋 Create Pivot Table:</h5>
+                                <ol>
+                                    <li><strong data-i18n="m4_extra_step1_title">Create new pivot:</strong>
+                                        <ul>
+                                            <li data-i18n="m4_extra_step1_a">Go back to your cleaned data sheet</li>
+                                            <li data-i18n="m4_extra_step1_b">Select your data range again</li>
+                                            <li data-i18n="m4_extra_step1_c">Insert → PivotTable → New Worksheet</li>
+                                            <li data-i18n="m4_extra_step1_d">Click OK</li>
+                                            <li data-i18n="m4_extra_step1_e">Rename it "Rates"</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong data-i18n="m4_extra_step2_title">Configure for Rate Analysis:</strong>
+                                        <ul>
+                                            <li data-i18n="m4_extra_step2_a">Drag <code>Survival_Status</code> to <strong>Rows</strong></li>
+                                            <li data-i18n="m4_extra_step2_b">Drag <code>PassengerId</code> to <strong>Values</strong></li>
+                                            <li data-i18n="m4_extra_step2_c">Make sure you are using <code>Count of PassengerId</code> in the field settings</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong data-i18n="m4_extra_step3_title">Format the Results:</strong>
+                                        <ul>
+                                            <li data-i18n="m4_extra_step3_a">Right-click on values → Show Values As → % of Column Total</li>
+                                        </ul>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="checkpoint">
+                    <h4 data-i18n="checkpoint4_title">✅ Checkpoint 4: Charts Created!</h4>
+                    <div class="progress-check">
+                        <label><input type="checkbox"> <span data-i18n="check4_1">Created Gender survival chart</span></label>
+                        <label><input type="checkbox"> <span data-i18n="check4_2">Created Class survival chart</span></label>
+                        <label><input type="checkbox"> <span data-i18n="check4_3">Created Age Group chart</span></label>
+                        <label><input type="checkbox"> <span data-i18n="check4_4">Created Port Origin chart</span></label>
+                        <label><input type="checkbox"> <span data-i18n="check4_5">Created Rates pivot table</span></label>
+                    </div>
+                </div>
+
+                <!-- FEATURE: Knowledge Check Quiz -->
+                <div class="quiz-card" id="quiz-module4"></div>
+
+                <!-- FEATURE: Per-module notes -->
+                <div class="notes-card" id="notes-module4"></div>
+            </div>
+        </section>
+
+        <!-- Module 5: Dashboard Assembly -->
+        <section class="module" id="module5">
+            <div class="container">
+                <div class="module-header">
+                    <span class="module-number" data-i18n="module">Module 5</span>
+                    <h2 data-i18n="m5_title">Dashboard Assembly Workshop</h2>
+                    <span class="module-time" data-i18n="m5_time">60 minutes</span>
+                </div>
+
+                <div class="dashboard-intro">
+                    <h3 data-i18n="m5_intro_title">🎨 Creating Your Professional Dashboard</h3>
+                    <p data-i18n="m5_intro_desc">Time to combine everything into an interactive story!</p>
+                </div>
+
+                <div class="dashboard-steps">
+                    <div class="step">
+                        <div class="step-header">
+                            <span class="step-number" data-i18n="setup">Setup</span>
+                            <h4 data-i18n="m5_setup_title">Create Dashboard Sheet</h4>
+                        </div>
+                        <div class="step-content">
+                            <ol>
+                                <li data-i18n="m5_setup_step1">Create new sheet named "Dashboard"</li>
+                                <li data-i18n="m5_setup_step2">Hide gridlines: View → Uncheck Gridlines</li>
+                                <li data-i18n="m5_setup_step3">Set zoom to 80% for more space</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-header">
+                            <span class="step-number" data-i18n="layout">Layout</span>
+                            <h4 data-i18n="m5_layout_title">Design Your Layout</h4>
+                        </div>
+                        <div class="step-content">
+                            <p data-i18n="m5_layout_desc">Suggested zones:</p>
+                            <ul>
+                                <li data-i18n="m5_layout_top"><strong>Top:</strong> Title and Key Metrics</li>
+                                <li data-i18n="m5_layout_left"><strong>Left:</strong> Slicers</li>
+                                <li data-i18n="m5_layout_center"><strong>Center:</strong> Main charts</li>
+                                <li data-i18n="m5_layout_bottom"><strong>Bottom:</strong> Supporting tables/insights (optional)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-header">
+                            <span class="step-number" data-i18n="slicers">Slicers</span>
+                            <h4 data-i18n="m5_slicers_title">Add Interactive Filters</h4>
+                        </div>
+                        <div class="step-content">
+                            <p data-i18n="m5_slicers_desc">Make your dashboard interactive:</p>
+                            <ol>
+                                <li data-i18n="m5_slicers_step1">Click on the Gender pivot table/chart</li>
+                                <li data-i18n="m5_slicers_step2">PivotTable Analyze → Insert Slicer</li>
+                                <li data-i18n="m5_slicers_step3">Add slicers for:
+                                    <ul>
+                                        <li data-i18n="m5_slicers_gender">Gender</li>
+                                        <li data-i18n="m5_slicers_class">Class</li>
+                                        <li data-i18n="m5_slicers_age">Age Group</li>
+                                        <li data-i18n="m5_slicers_port">Embarked Port</li>
+                                    </ul>
+                                </li>
+                                <li data-i18n="m5_slicers_step4">Format slicers: Right-click → Size and Properties</li>
+                                <li data-i18n="m5_slicers_step5">On each slicer connect to all pivot tables: Right-click → Report Connections</li>
+                                <li data-i18n="m5_slicers_step6">Select all slicers <kbd>Ctrl+Click</kbd></li>
+                                <li data-i18n="m5_slicers_step7">Copy <kbd>Ctrl+C</kbd></li>
+                                <li data-i18n="m5_slicers_step8">Go to your Dashboard</li>
+                                <li data-i18n="m5_slicers_step9">Paste the slicers <kbd>Ctrl+V</kbd></li>
+                                <li data-i18n="m5_slicers_step10">Select each one of the charts created, copy and paste on your dashboard</li>
+                                <li data-i18n="m5_slicers_step11">Change size, format, position, etc.</li>
+                                <li data-i18n="m5_slicers_step12">On the left panel insert a TextBox for the Mortality Rate <code>Did Not Survive</code></li>
+                                <li data-i18n="m5_slicers_step13">Link it to your Rates Pivot Table <code class="formula-code">=Rates!$B$4</code></li>
+                                <li data-i18n="m5_slicers_step14">On the left panel insert a TextBox for the Survival Rate <code>Survived</code></li>
+                                <li data-i18n="m5_slicers_step15">Link it to your Rates Pivot Table <code class="formula-code">=Rates!$B$5</code></li>
+                            </ol>
+                            <div class="excel-tip">
+                                <strong data-i18n="magic_moment">Magic Moment:</strong> <span data-i18n="m5_slicers_tip">When you click a slicer, ALL connected charts update instantly!</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-header">
+                            <span class="step-number" data-i18n="polish">Polish</span>
+                            <h4 data-i18n="m5_polish_title">Professional Touches</h4>
+                        </div>
+                        <div class="step-content">
+                            <div class="color-palette">
+                                <h5 data-i18n="m5_color_title">Consistent Color Scheme:</h5>
+                                <div class="color-swatches">
+                                    <div class="swatch" style="background: #2E86AB;" data-i18n="color_primary">Primary</div>
+                                    <div class="swatch" style="background: #A23B72;" data-i18n="color_accent">Accent</div>
+                                    <div class="swatch" style="background: #F18F01;" data-i18n="color_warning">Warning</div>
+                                    <div class="swatch" style="background: #C73E1D;" data-i18n="color_danger">Danger</div>
+                                    <div class="swatch" style="background: #E8E8E8;" data-i18n="color_background">Background</div>
+                                </div>
+                            </div>
+                            <ul>
+                                <li data-i18n="m5_polish_step1">Add title: "Titanic Survival Analysis Dashboard"</li>
+                                <li data-i18n="m5_polish_step2">Include subtitle with your name and date</li>
+                                <li data-i18n="m5_polish_step3">Add key metrics boxes (Total Passengers, Survival Rate, etc.)</li>
+                                <li data-i18n="m5_polish_step4">Insert text box with 3 key insights</li>
+                                <li data-i18n="m5_polish_step5">Add data source citation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="advanced-challenge">
+                    <h3 data-i18n="m5_advanced_title">🚀 Advanced Challenges (Optional)</h3>
+                    <div class="challenge-grid">
+                        <div class="adv-challenge-card">
+                            <h4 data-i18n="m5_adv1_title">Dynamic Title</h4>
+                            <p data-i18n="m5_adv1_desc">Create a cell formula that changes based on slicer selection</p>
+                            <details>
+                                <summary data-i18n="hint">Hint</summary>
+                                <code>=CONCATENATE("Analysis for ", GETPIVOTDATA(...))</code>
+                            </details>
+                        </div>
+                        <div class="adv-challenge-card">
+                            <h4 data-i18n="m5_adv2_title">Survival Predictor</h4>
+                            <p data-i18n="m5_adv2_desc">Build a formula that predicts survival based on multiple inputs</p>
+                            <details>
+                                <summary data-i18n="hint">Hint</summary>
+                                <code>=IF(AND(Gender="Female", Class=1), "95% chance", ...)</code>
+                            </details>
+                        </div>
+                        <div class="adv-challenge-card">
+                            <h4 data-i18n="m5_adv3_title">Sparklines</h4>
+                            <p data-i18n="m5_adv3_desc">Add mini trend charts showing survival by age</p>
+                            <details>
+                                <summary data-i18n="hint">Hint</summary>
+                                <span data-i18n="m5_adv3_hint">Insert → Sparklines → Line</span>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checkpoint">
+                    <h4 data-i18n="checkpoint5_title">✅ Checkpoint 5: Dashboard Complete!</h4>
+                    <div class="progress-check">
+                        <label><input type="checkbox"> <span data-i18n="check5_1">Created dashboard sheet</span></label>
+                        <label><input type="checkbox"> <span data-i18n="check5_2">Added all charts</span></label>
+                        <label><input type="checkbox"> <span data-i18n="check5_3">Added slicers</span></label>
+                        <label><input type="checkbox"> <span data-i18n="check5_4">Connected slicers to all pivot tables</span></label>
+                        <label><input type="checkbox"> <span data-i18n="check5_5">Added key metrics</span></label>
+                    </div>
+                </div>
+
+                <!-- FEATURE: Knowledge Check Quiz -->
+                <div class="quiz-card" id="quiz-module5"></div>
+
+                <!-- FEATURE: Per-module notes -->
+                <div class="notes-card" id="notes-module5"></div>
+            </div>
+        </section>
+
+        <!-- Module 6: Storytelling & Business Application -->
+        <section class="module" id="module6">
+            <div class="container">
+                <div class="module-header">
+                    <span class="module-number" data-i18n="module">Module 6</span>
+                    <h2 data-i18n="m6_title">Data Storytelling & Business Applications</h2>
+                    <span class="module-time" data-i18n="m6_time">20 minutes</span>
+                </div>
+
+                <div class="story-framework">
+                    <h3 data-i18n="m6_story_title">📖 Crafting Your Data Story</h3>
+                    <p data-i18n="m6_story_desc">Transform your dashboard into a compelling narrative using the Story Arc:</p>
+
+                    <div class="story-arc">
+                        <div class="arc-stage">
+                            <h4 data-i18n="arc_setup">1. Setup</h4>
+                            <p data-i18n="arc_setup_text">"On that fateful night, 2,224 souls were aboard..."</p>
+                        </div>
+                        <div class="arc-stage">
+                            <h4 data-i18n="arc_conflict">2. Conflict</h4>
+                            <p data-i18n="arc_conflict_text">"Only enough lifeboats for 1,178 people..."</p>
+                        </div>
+                        <div class="arc-stage">
+                            <h4 data-i18n="arc_investigation">3. Investigation</h4>
+                            <p data-i18n="arc_investigation_text">"Our analysis reveals three critical factors..."</p>
+                        </div>
+                        <div class="arc-stage">
+                            <h4 data-i18n="arc_climax">4. Climax</h4>
+                            <p data-i18n="arc_climax_text">"The data shows systematic inequality..."</p>
+                        </div>
+                        <div class="arc-stage">
+                            <h4 data-i18n="arc_resolution">5. Resolution</h4>
+                            <p data-i18n="arc_resolution_text">"Recommendations for future safety..."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="final-insights">
+                    <h3 data-i18n="m6_final_title">🎯 Your Final Data Story</h3>
+                    <div class="insight-builder">
+                        <h4 data-i18n="m6_headlines_title">Compile Your Headlines:</h4>
+                        <ol>
+                            <li><input type="text" data-i18n-placeholder="m6_headline1" placeholder="Primary finding (e.g., Gender trumped class)"></li>
+                            <li><input type="text" data-i18n-placeholder="m6_headline2" placeholder="Supporting insight (e.g., 1st class men < 3rd class women)"></li>
+                            <li><input type="text" data-i18n-placeholder="m6_headline3" placeholder="Surprising discovery"></li>
+                            <li><input type="text" data-i18n-placeholder="m6_headline4" placeholder="Business recommendation"></li>
+                        </ol>
+                        <button class="btn-primary" onclick="generateStory()" data-i18n="generate_story_btn">Generate My Story</button>
+                        <div id="generatedStory" class="story-output hidden"></div>
+                    </div>
+                </div>
+
+                <div class="business-applications">
+                    <h3 data-i18n="m6_apply_title">💼 Apply This to Your Business</h3>
+                    <div class="application-grid">
+                        <div class="application-card">
+                            <h4 data-i18n="app_sales_title">Sales Dashboard</h4>
+                            <ul>
+                                <li data-i18n="app_sales_1">Replace "Survived" with "Converted"</li>
+                                <li data-i18n="app_sales_2">Replace "Class" with "Product Tier"</li>
+                                <li data-i18n="app_sales_3">Replace "Gender" with "Customer Segment"</li>
+                            </ul>
+                            <p class="application-insight" data-i18n="app_sales_insight">Find which customer segments convert best</p>
+                        </div>
+                        <div class="application-card">
+                            <h4 data-i18n="app_hr_title">HR Dashboard</h4>
+                            <ul>
+                                <li data-i18n="app_hr_1">Replace "Survived" with "Retained"</li>
+                                <li data-i18n="app_hr_2">Replace "Class" with "Department"</li>
+                                <li data-i18n="app_hr_3">Replace "Age" with "Tenure"</li>
+                            </ul>
+                            <p class="application-insight" data-i18n="app_hr_insight">Identify retention patterns</p>
+                        </div>
+                        <div class="application-card">
+                            <h4 data-i18n="app_marketing_title">Marketing Dashboard</h4>
+                            <ul>
+                                <li data-i18n="app_marketing_1">Replace "Survived" with "Engaged"</li>
+                                <li data-i18n="app_marketing_2">Replace "Fare" with "Campaign Spend"</li>
+                                <li data-i18n="app_marketing_3">Replace "Embarked" with "Channel"</li>
+                            </ul>
+                            <p class="application-insight" data-i18n="app_marketing_insight">Optimize campaign targeting</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checkpoint">
+                    <h4 data-i18n="checkpoint6_title">✅ Checkpoint 6: Workshop Complete!</h4>
+                    <div class="progress-check">
+                        <label><input type="checkbox"> <span data-i18n="check6_1">Identified key insights</span></label>
+                        <label><input type="checkbox"> <span data-i18n="check6_2">Created data story</span></label>
+                        <label><input type="checkbox"> <span data-i18n="check6_3">Understood business applications</span></label>
+                        <label><input type="checkbox"> <span data-i18n="check6_4">Ready to apply to own work</span></label>
+                    </div>
+                </div>
+
+                <!-- FEATURE: Knowledge Check Quiz -->
+                <div class="quiz-card" id="quiz-module6"></div>
+
+                <!-- FEATURE: Per-module notes -->
+                <div class="notes-card" id="notes-module6"></div>
+            </div>
+        </section>
+
+        <!-- FEATURE: Personal Analytics & Achievements -->
+        <section class="analytics-section" id="analyticsSection">
+            <div class="container">
+                <h2>📊 Your Workshop Analytics</h2>
+                <p class="feat-lead">Your personal performance dashboard — quiz scores, time per module, and earned achievements. All data stays in your browser.</p>
+
+                <div class="analytics-grid" id="analyticsMetrics"></div>
+
+                <h3 style="color:#cbd5e1; font-size:1.1rem; margin-bottom:14px; text-transform:uppercase; letter-spacing:0.05em;">⏱️ Time Per Module</h3>
+                <div class="module-time-grid" id="moduleTimeGrid"></div>
+
+                <h3 style="color:#cbd5e1; font-size:1.1rem; margin-bottom:14px; text-transform:uppercase; letter-spacing:0.05em;">🏆 Achievements</h3>
+                <div class="badges-grid" id="badgesGrid"></div>
+            </div>
+        </section>
+
+        <!-- Next Steps -->
+        <section class="next-steps">
+            <div class="container">
+                <h2 data-i18n="next_steps_title">🚀 Your Next Steps</h2>
+
+                <div class="action-plan">
+                    <div class="action-card">
+                        <h3 data-i18n="today">Today</h3>
+                        <ul>
+                            <li data-i18n="next_today_1">Share your dashboard on LinkedIn</li>
+                            <li data-i18n="next_today_2">Tag #DataStorytelling #ExcelDashboard</li>
+                            <li data-i18n="next_today_3">Save your work and templates</li>
+                        </ul>
+                    </div>
+                    <div class="action-card">
+                        <h3 data-i18n="this_week">This Week</h3>
+                        <ul>
+                            <li data-i18n="next_week_1">Apply to your own work data</li>
+                            <li data-i18n="next_week_2">Try one of the practice datasets</li>
+                            <li data-i18n="next_week_3">Teach this to a colleague</li>
+                        </ul>
+                    </div>
+                    <div class="action-card">
+                        <h3 data-i18n="challenge_30">30-Day Challenge</h3>
+                        <ul>
+                            <li data-i18n="next_30_1">Build 3 dashboards</li>
+                            <li data-i18n="next_30_2">Learn Power Query</li>
+                            <li data-i18n="next_30_3">Explore Power BI basics</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="resources">
+                    <h3 data-i18n="resources_title">📚 Additional Resources</h3>
+                    <div class="resource-links">
+                        <a href="titanic.csv" class="resource-link">
+                            <span class="resource-icon">📊</span>
+                            <div>
+                                <h4 data-i18n="res_dataset_title">Practice Dataset</h4>
+                                <p data-i18n="res_dataset_desc">Titanic CSV data file</p>
+                            </div>
+                        </a>
+                        <a href="quick_reference.html" class="resource-link" target="_blank">
+                            <span class="resource-icon">📖</span>
+                            <div>
+                                <h4 data-i18n="res_quickref_title">Quick Reference Guide</h4>
+                                <p data-i18n="res_quickref_desc">Excel shortcuts and formulas</p>
+                            </div>
+                        </a>
+                        <a href="50formulas.html" class="resource-link" target="_blank">
+                            <span class="resource-icon">📘</span>
+                            <div>
+                                <h4 data-i18n="res_formulas_title">50 Excel Formulas</h4>
+                                <p data-i18n="res_formulas_desc">Must-know formulas guide</p>
+                            </div>
+                        </a>
+                        <a href="#" class="resource-link certificate-download disabled"
+                           onclick="return downloadCertificate();"
+                           style="opacity: 0.5; cursor: not-allowed; pointer-events: none;">
+                            <span class="resource-icon">🏆</span>
+                            <div>
+                                <h4 data-i18n="res_cert_title">Certificate of Completion</h4>
+                                <p id="certificate-status" data-i18n="res_cert_desc">Complete all modules to unlock</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="final-message">
+                    <h3 data-i18n="congrats_title">🎉 Congratulations!</h3>
+                    <p data-i18n="congrats_text">You've just built your first interactive Excel dashboard! You've learned skills that will immediately impact your work. Remember: every dataset has a story. Your job is to find it and tell it well.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Certificate Name Verification Modal -->
+    <div class="modal fade" id="certificateNameModal" tabindex="-1" aria-labelledby="certificateNameModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header" style="background: linear-gradient(135deg, #2E86AB, #1a5278); color: white;">
+                    <h5 class="modal-title" id="certificateNameModalLabel" data-i18n="cert_modal_title">📜 Certificate Name Verification</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-warning" role="alert">
+                        <strong data-i18n="cert_important">⚠️ Important:</strong> <span data-i18n="cert_warning">Your certificate can only be issued once. Please verify your full name carefully as it will appear on the certificate exactly as entered.</span>
+                    </div>
+
+                    <form id="certificateNameForm">
+                        <div class="mb-3">
+                            <label for="fullName" class="form-label" data-i18n="cert_fullname_label">Full Name (as it should appear on certificate)</label>
+                            <input type="text" class="form-control" id="fullName" name="fullName"
+                                   data-i18n-placeholder="cert_fullname_placeholder" placeholder="Enter your full legal name" required>
+                            <div class="form-text" data-i18n="cert_fullname_help">Please enter your name exactly as you want it to appear.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="confirmName" class="form-label" data-i18n="cert_confirm_label">Confirm Full Name</label>
+                            <input type="text" class="form-control" id="confirmName" name="confirmName"
+                                   data-i18n-placeholder="cert_confirm_placeholder" placeholder="Re-enter your full name" required>
+                            <div id="nameMatchError" class="text-danger" style="display: none;" data-i18n="cert_match_error">
+                                Names do not match. Please verify.
+                            </div>
+                        </div>
+
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="nameVerification" required>
+                            <label class="form-check-label" for="nameVerification" data-i18n="cert_verify_checkbox">
+                                I verify that the name entered above is correct and understand that the certificate can only be issued once.
+                            </label>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-i18n="cancel">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="generateCertificateBtn" disabled data-i18n="generate_cert_btn">
+                        Generate Certificate
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Help Button -->
+    <button class="help-btn" onclick="toggleHelp()">
+        <span>?</span>
+    </button>
+
+    <div class="help-panel hidden" id="helpPanel">
+        <div class="help-header">
+            <h3 data-i18n="help_title">Quick Help</h3>
+            <button onclick="toggleHelp()">×</button>
+        </div>
+        <div class="help-content">
+            <div class="help-section">
+                <h4 data-i18n="help_shortcuts_title">Keyboard Shortcuts</h4>
+                <ul>
+                    <li><kbd>Ctrl+T</kbd> <span data-i18n="shortcut_table">Create Table</span></li>
+                    <li><kbd>Alt+N+V</kbd> <span data-i18n="shortcut_pivot">Insert PivotTable</span></li>
+                    <li><kbd>F11</kbd> <span data-i18n="shortcut_chart">Create Chart</span></li>
+                    <li><kbd>Ctrl+Shift+L</kbd> <span data-i18n="shortcut_filter">Add Filters</span></li>
+                </ul>
+            </div>
+            <div class="help-section">
+                <h4 data-i18n="help_issues_title">Common Issues</h4>
+                <ul>
+                    <li data-i18n="help_issue1"><strong>Pivot not updating?</strong> Right-click → Refresh</li>
+                    <li data-i18n="help_issue2"><strong>Slicer not working?</strong> Check Report Connections</li>
+                    <li data-i18n="help_issue3"><strong>Chart looks wrong?</strong> Check data range</li>
+                </ul>
+            </div>
+            <div class="help-section">
+                <h4 data-i18n="help_more_title">Need More Help?</h4>
+                <p data-i18n="help_more_text">Check the materials section for guides or contact support.</p>
+            </div>
+            <div class="help-section">
+                <h4 data-i18n="help_testing_title">Testing Tools</h4>
+                <button onclick="resetProgress()" class="btn btn-sm btn-danger btn-block" data-i18n="reset_progress_btn">
+                    Reset All Progress
+                </button>
+                <p class="text-muted small mt-2" data-i18n="reset_progress_text">Use this to test the workshop from scratch.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle (includes Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p" crossorigin="anonymous"></script>
+    <!-- Custom JS -->
+    <script src="titanic.js"></script>
+    <script src="scrollnav.js"></script>
+    <script src="enhancements.js"></script>
+
+    <!-- GSAP animations (loaded last so they can wrap functions defined above) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="gsap-effects.js"></script>
+
+    <!-- Translation System -->
+    <script>
+    // Translation dictionary
+    const translations = {
+        en: {
+            // Navigation & Progress
+            nav_title: "📊 Titanic Dashboard Workshop",
+            progress_intro: "Introduction",
+            progress_cleaning: "Data Cleaning",
+            progress_pivot: "Pivot Tables",
+            progress_viz: "Visualization",
+            progress_dashboard: "Dashboard",
+            progress_story: "Storytelling",
+            complete: "Complete",
+
+            // Hero Section
+            hero_title: "Data Storytelling with Excel",
+            hero_subtitle: "Building an Interactive Titanic Dashboard",
+            hero_duration: "Duration: 3.5 Hours | Individual Hands-on Workshop",
+            hero_start: "Start Workshop",
+
+            // Poll Section
+            poll_title: "🎯 Opening Challenge: Test Your Assumptions",
+            poll_intro: "Before we dive into the data, let's test your intuitions about the Titanic disaster.",
+            poll_q1: 'Statement 1: "More men survived than women"',
+            poll_q2: 'Statement 2: "First-class passengers had the highest survival rate"',
+            poll_q3: 'Statement 3: "Age was the strongest predictor of survival"',
+            "true": "True",
+            "false": "False",
+            poll_mission: "🔍 <strong>Your Mission:</strong> By the end of this workshop, you'll use real data to discover the truth behind these statements and build an interactive dashboard that tells the complete story.",
+
+            // Learning Objectives
+            objectives_title: "🎯 Learning Objectives",
+            obj_cleaning_title: "Data Cleaning",
+            obj_cleaning_desc: "Import, clean, and prepare messy real-world data for analysis",
+            obj_pivot_title: "Pivot Mastery",
+            obj_pivot_desc: "Create powerful pivot tables and charts for instant insights",
+            obj_dashboard_title: "Dashboard Design",
+            obj_dashboard_desc: "Build professional, interactive dashboards with slicers",
+            obj_story_title: "Data Storytelling",
+            obj_story_desc: "Transform numbers into compelling business narratives",
+
+            // Materials
+            materials_title: "📁 Workshop Materials",
+            materials_csv_title: "Titanic Dataset (CSV)",
+            materials_csv_desc: "The original messy dataset",
+            download_csv: "Download CSV",
+            materials_ref_title: "Quick Reference",
+            materials_ref_desc: "Shortcuts and formulas cheat sheet",
+            download_pdf: "Download PDF",
+
+            // Module 1
+            module: "Module",
+            m1_title: "Welcome & The Titanic Story",
+            m1_time: "15 minutes",
+            m1_scene_title: "🚢 Setting the Scene",
+            m1_narrative1: "It's April 15, 1912. The \"unsinkable\" RMS Titanic has just struck an iceberg. In the chaos that follows, some passengers will survive while others won't. But who? And why?",
+            m1_narrative2: "You've been hired as a data analyst to investigate the factors that influenced survival. Your findings will be used to improve maritime safety regulations.",
+            m1_preview_title: "📊 Data Preview",
+            m1_preview_desc: "Here's a sample of the Titanic dataset you'll be working with:",
+            m1_data_note: "📌 <strong>Note:</strong> Notice the missing values in Age (row 5) and Cabin (multiple rows) - you'll need to handle these!",
+            m1_columns_title: "📊 Understanding the Columns",
+            m1_columns_desc: "Each column in our dataset tells part of the story:",
+            col_passengerid: "Unique identifier",
+            col_survived: "0 = No, 1 = Yes",
+            col_pclass: "Ticket class (1, 2, 3)",
+            col_name: "Passenger name",
+            col_sex: "Gender",
+            col_age: "Age in years",
+            col_sibsp: "Siblings/Spouses aboard",
+            col_parch: "Parents/Children aboard",
+            col_fare: "Ticket price",
+            col_embarked: "Port (C, Q, S)",
+            business_context: "💼 Business Context",
+            m1_business_intro: "This dataset structure mirrors real business data:",
+            m1_business_sales: "<strong>Sales Data:</strong> CustomerID, Purchase, Product Class, Demographics",
+            m1_business_hr: "<strong>HR Data:</strong> EmployeeID, Retained, Department, Age, Salary",
+            m1_business_marketing: "<strong>Marketing Data:</strong> CampaignID, Converted, Channel, Budget",
+            checkpoint1_title: "✅ Checkpoint 1: Module Complete!",
+            check1_1: "Understood the dataset structure",
+            check1_2: "Downloaded the Titanic CSV file",
+            check1_3: "Ready to start data cleaning",
+
+            // Module 2
+            m2_title: "Data Detective Challenge",
+            m2_time: "40 minutes",
+            m2_investigation_title: "🔍 Your First Investigation",
+            m2_investigation_desc: "Before we clean the data, let's learn to spot issues independently. You have 5 minutes to explore the raw data.",
+            m2_important_title: "⚠️ IMPORTANT FIRST STEP: Convert CSV to Excel",
+            m2_convert_step1_title: "Open the downloaded titanic_raw.csv file:",
+            m2_convert_step1_a: "Double-click the CSV file (it will open in Excel)",
+            m2_convert_step1_b: "Or right-click → Open with → Excel",
+            m2_convert_step2_title: "Immediately save as Excel format:",
+            m2_convert_step2_a: "Go to <strong>File → Save As</strong>",
+            m2_convert_step2_b: "Choose location (your workshop folder)",
+            m2_convert_step2_c: 'Change "Save as type" to <strong>Excel Workbook (*.xlsx)</strong>',
+            m2_convert_step2_d: "Name it: <strong>titanic_workshop.xlsx</strong>",
+            m2_convert_step2_e: "Click Save",
+            m2_convert_step3_title: "Why this matters:",
+            m2_convert_step3_a: "CSV files don't support multiple sheets (needed for pivot tables)",
+            m2_convert_step3_b: "Excel features like slicers require .xlsx format",
+            m2_convert_step3_c: "Formatting and formulas are better preserved in Excel format",
+            m2_critical_warning: "🚨 Critical:",
+            m2_critical_text: "If you skip this step, you won't be able to create pivot tables on new sheets or add slicers later! Always work in .xlsx format, not .csv.",
+            m2_checklist_title: "Data Quality Checklist",
+            m2_missing_title: "Missing Values Found In:",
+            m2_missing_placeholder: "List columns with missing data...",
+            m2_inconsistent_title: "Inconsistent Formats In:",
+            m2_inconsistent_placeholder: "Note any formatting issues...",
+            m2_outliers_title: "Outliers or Odd Values:",
+            m2_outliers_placeholder: "Anything look suspicious?",
+            m2_unnecessary_title: "Columns We Might Not Need:",
+            m2_unnecessary_placeholder: "Which columns won't help our analysis?",
+            check_work_btn: "Check Your Work",
+            m2_cleaning_title: "🧹 Data Cleaning Workshop",
+            step: "Step",
+            m2_step1_title: "Remove Unnecessary Columns",
+            m2_step1_desc: "Delete these columns that won't help our survival analysis:",
+            m2_step1_col1: "<code>Name</code> - Column D - Too unique, no analytical value",
+            m2_step1_col2: "<code>Ticket</code> - Column I (will be H after Name is deleted)",
+            m2_step1_col3: "<code>Cabin</code> - Column K (will be I after previous deletions)",
+            excel_steps: "📋 Detailed Excel Steps:",
+            m2_step1_inst1_title: "Delete Name column first:",
+            m2_step1_inst1_a: "Click on column header <strong>D</strong> (Name)",
+            m2_step1_inst1_b: 'Right-click → Select <strong>"Delete"</strong>',
+            m2_step1_inst2_title: "Delete Ticket column (now in position H):",
+            m2_step1_inst2_a: "After deleting Name, Ticket shifts from column I to <strong>H</strong>",
+            m2_step1_inst2_b: "Click column header <strong>H</strong>",
+            m2_step1_inst2_c: "Right-click → Delete",
+            m2_step1_inst3_title: "Delete Cabin column (now in position I):",
+            m2_step1_inst3_a: "After previous deletions, Cabin shifts to column <strong>I</strong>",
+            m2_step1_inst3_b: "Click column header <strong>I</strong>",
+            m2_step1_inst3_c: "Right-click → Delete",
+            m2_step1_inst4_title: "Verify your columns after deletion:",
+            m2_step1_inst4_a: "You should now have: A(PassengerId), B(Survived), C(Pclass), D(Sex), E(Age), F(SibSp), G(Parch), H(Fare), I(Embarked)",
+            m2_step1_inst4_b: "Total of 9 columns remaining",
+            pro_tip: "💡 Important:",
+            m2_step1_tip: "Column positions shift left as you delete! Always delete from left to right to avoid confusion. After all deletions, Age should be in column E.",
+            m2_step2_title: "Handle Missing Ages",
+            m2_step2_desc: "Replace missing ages with the average age:",
+            m2_step2_inst1_title: "First, calculate the average age:",
+            m2_step2_inst1_a: "Click on any empty cell (e.g., cell K2)",
+            m2_step2_inst1_b: "Type: <code>=AVERAGE(E:E)</code> (Age is now in column E after deletions)",
+            m2_step2_inst1_c: "Press <kbd>Enter</kbd> - note this number (≈29.7)",
+            m2_step2_inst2_title: "Create a helper column with filled ages:",
+            m2_step2_inst2_a: "Click on cell J1 (first empty column after Embarked)",
+            m2_step2_inst2_b: "Type: <code>Age_Filled</code> as header",
+            m2_step2_inst2_c: "Click on cell J2",
+            m2_step2_inst2_d: "Enter formula: <code>=IF(ISBLANK(E2),29.7,E2)</code>",
+            m2_step2_inst2_e: "Or use dynamic average: <code>=IF(ISBLANK(E2),AVERAGE(E:E),E2)</code>",
+            m2_step2_inst3_title: "Copy formula down:",
+            m2_step2_inst3_a: "Click cell J2",
+            m2_step2_inst3_b: "Copy (<kbd>Ctrl+C</kbd>)",
+            m2_step2_inst3_c: "Select range J3:J891",
+            m2_step2_inst3_d: "Paste (<kbd>Ctrl+V</kbd>)",
+            m2_step2_inst3_e: "<strong>Shortcut:</strong> Double-click the fill handle (small square at bottom-right of J2)",
+            m2_step2_inst4_title: "Replace original Age column:",
+            m2_step2_inst4_a: "Select column J (Age_Filled)",
+            m2_step2_inst4_b: "Copy (<kbd>Ctrl+C</kbd>)",
+            m2_step2_inst4_c: "Click column E (Age)",
+            m2_step2_inst4_d: "Paste Special → Values (<kbd>Alt+E+S+V</kbd>)",
+            m2_step2_inst4_e: "Delete column J",
+            m2_step2_tip: "After deletions, Age is in column E, not F! Always verify your column positions after making changes.",
+            m2_step3_title: "Create Age Groups",
+            m2_step3_desc: 'Add a new column "Age_Group" with categories:',
+            m2_step3_inst1_title: "Add column header:",
+            m2_step3_inst1_a: "Click cell J1 (first empty column after the 9 data columns)",
+            m2_step3_inst1_b: "Type: <code>Age_Group</code>",
+            m2_step3_inst1_c: "Press <kbd>Enter</kbd>",
+            m2_step3_inst2_title: "Enter the IF formula:",
+            m2_step3_inst2_a: "Click cell J2",
+            m2_step3_inst2_b: 'Type exactly: <code>=IF(E2<18,"Child",IF(E2<60,"Adult","Senior"))</code>',
+            m2_step3_inst2_c: "Note: Using E2 because Age is now in column E",
+            m2_step3_inst2_d: "Press <kbd>Enter</kbd>",
+            m2_step3_inst3_title: "Understanding the formula:",
+            m2_step3_inst3_a: 'If Age (E2) < 18 → "Child"',
+            m2_step3_inst3_b: 'Else if Age (E2) < 60 → "Adult"',
+            m2_step3_inst3_c: 'Else → "Senior"',
+            m2_step3_inst4_title: "Apply to all rows:",
+            m2_step3_inst4_a: "Click cell J2",
+            m2_step3_inst4_b: "Move cursor to bottom-right corner (fill handle)",
+            m2_step3_inst4_c: "When cursor becomes a + sign, double-click",
+            m2_step3_inst4_d: "Formula auto-fills to last row with data",
+            m2_step4_title: "Create Survival Labels",
+            m2_step4_desc: "Transform 0/1 into readable text:",
+            m2_step4_inst1_title: "Add new column:",
+            m2_step4_inst1_a: "Click cell K1 (next to Age_Group)",
+            m2_step4_inst1_b: "Type: <code>Survival_Status</code>",
+            m2_step4_inst2_title: "Create formula:",
+            m2_step4_inst2_a: "Click cell K2",
+            m2_step4_inst2_b: 'Type: <code>=IF(B2=1,"Survived","Did Not Survive")</code>',
+            m2_step4_inst2_c: "Note: Survived column remains in B",
+            m2_step4_inst2_d: "Press <kbd>Enter</kbd>",
+            m2_step4_inst3_title: "Fill down:",
+            m2_step4_inst3_a: "Double-click the fill handle in K2",
+            m2_step4_inst3_b: "Or select K2:K891 and press <kbd>Ctrl+D</kbd>",
+            m2_step5_title: "Create Ports of Embarkation",
+            m2_step5_desc: "Transform C/S/Q into readable text:",
+            m2_step5_inst1_title: "Add new column:",
+            m2_step5_inst1_a: "Click cell L1 (next to Survival_Status)",
+            m2_step5_inst1_b: "Type: <code>Port</code>",
+            m2_step5_inst2_title: "Create formula:",
+            m2_step5_inst2_a: "Click cell L2",
+            m2_step5_inst2_b: 'Type: <code>=IF(I2="C","Cherbourg",IF(I2="S","Southampton","Queenstown"))</code>',
+            m2_step5_inst2_c: "Note: Embarked column remains in I",
+            m2_step5_inst2_d: "Press <kbd>Enter</kbd>",
+            m2_step5_inst3_title: "Fill down:",
+            m2_step5_inst3_a: "Double-click the fill handle in L2",
+            m2_step5_inst3_b: "Or select L2:L891 and press <kbd>Ctrl+D</kbd>",
+            m2_step6_title: "Remove Empty Rows (Embarked)",
+            m2_step6_desc: "Find and remove rows with missing Embarked values:",
+            m2_step6_inst1_title: "Apply filter:",
+            m2_step6_inst1_a: "Select all data (<kbd>Ctrl+A</kbd>)",
+            m2_step6_inst1_b: "Data tab → Filter (or <kbd>Ctrl+Shift+L</kbd>)",
+            m2_step6_inst2_title: "Filter for blanks in Embarked column:",
+            m2_step6_inst2_a: "Click dropdown arrow in column I (Embarked)",
+            m2_step6_inst2_b: "Note: Embarked is now in column I after deletions",
+            m2_step6_inst2_c: 'Uncheck "Select All"',
+            m2_step6_inst2_d: 'Check only "(Blanks)"',
+            m2_step6_inst2_e: "Click OK",
+            m2_step6_inst3_title: "Delete blank rows:",
+            m2_step6_inst3_a: "Select all visible rows (the filtered blanks)",
+            m2_step6_inst3_b: "Right-click on row numbers → Delete Row",
+            m2_step6_inst4_title: "Remove filter:",
+            m2_step6_inst4_a: "Data → Clear (or click Filter button again)",
+            final_check: "Final Check",
+            m2_final_title: "Verify Your Column Structure",
+            m2_final_desc: "After all cleaning steps, your columns should be:",
+            column: "Column",
+            content: "Content",
+            data_type: "Data Type",
+            type_number: "Number",
+            type_01: "0 or 1",
+            type_123: "1, 2, or 3",
+            type_number_noblanks: "Number (no blanks)",
+            type_decimal: "Decimal",
+            total: "💡 Total:",
+            m2_final_tip: "You should have 12 columns and approximately 889 rows (after removing blanks).",
+            checkpoint2_title: "✅ Checkpoint 2: Data Cleaned!",
+            check2_1: "Removed 3 unnecessary columns",
+            check2_2: "Filled missing ages",
+            check2_3: "Created Age_Group column",
+            check2_4: "Created Survival_Status column",
+            check2_5: "Created Port of Origin column",
+            m2_business_sales: "<strong>In Sales Analytics:</strong> You'd clean product names, standardize categories, handle missing prices",
+            m2_business_hr: "<strong>In HR Analytics:</strong> You'd categorize experience levels, standardize job titles, fill missing departments",
+
+            // Module 3
+            m3_title: "Myth Busters: Exploratory Analysis",
+            m3_time: "30 minutes",
+            m3_myths_title: "🎭 Time to Bust Some Myths!",
+            m3_myths_desc: "Remember those assumptions from the beginning? Let's use pivot tables to find the truth.",
+            myth1_title: 'Myth #1: "More men survived than women"',
+            your_investigation: "Your Investigation:",
+            m3_pivot1_title: "📋 Detailed Steps to Create Your First Pivot Table:",
+            m3_pivot1_step1_title: "Select your data:",
+            m3_pivot1_step1_a: "Click anywhere in your cleaned data",
+            m3_pivot1_step1_b: "Press <kbd>Ctrl+A</kbd> to select all data",
+            m3_pivot1_step1_c: "Or manually select range A1:K889",
+            m3_pivot1_step2_title: "Insert Pivot Table:",
+            m3_pivot1_step2_a: "Go to <strong>Insert</strong> tab",
+            m3_pivot1_step2_b: 'Click <strong>PivotTable</strong> (far left)',
+            m3_pivot1_step2_c: 'In dialog box, choose "New Worksheet"',
+            m3_pivot1_step2_d: "Click OK",
+            m3_pivot1_step2_e: 'Rename it "Gender"',
+            m3_pivot1_step3_title: "Build the Pivot:",
+            m3_pivot1_step3_a: "In PivotTable Fields panel (right side):",
+            m3_pivot1_step3_b: "Drag <code>Sex</code> to <strong>Rows</strong> area",
+            m3_pivot1_step3_c: "Drag <code>Survival_Status</code> to <strong>Columns</strong> area",
+            m3_pivot1_step3_d: "Drag <code>PassengerId</code> to <strong>Values</strong> area",
+            m3_pivot1_step3_e: "Make sure you are using <code>Count of PassengerId</code> in the field settings",
+            m3_pivot1_step3_f: 'It should show "Count of PassengerId"',
+            m3_pivot1_step4_title: "Add Survival Rate Calculation:",
+            m3_pivot1_step4_a: "Right-click any value in the pivot table",
+            m3_pivot1_step4_b: 'Select "Show Values As"',
+            m3_pivot1_step4_c: 'Choose "% of Row Total"',
+            m3_pivot1_step4_d: "This shows survival percentage by gender",
+            m3_pivot1_step5_title: "Alternative: Manual Calculation:",
+            m3_pivot1_step5_a: "Note the counts for each gender",
+            m3_pivot1_step5_b: "In a cell beside the pivot, calculate:",
+            m3_pivot1_step5_c: "<code>=Survived_Count/(Survived_Count+Not_Survived_Count)*100</code>",
+            reveal_truth: "Reveal the Truth",
+            truth1_statement: "🚫 BUSTED! Women had a 74% survival rate vs 19% for men!",
+            truth1_insight: '"Women and children first" was real.',
+            myth2_title: 'Myth #2: "First-class passengers had the highest survival rate"',
+            m3_pivot2_title: "📋 Create Your Second Pivot Table:",
+            m3_pivot2_step1_title: "Create new pivot:",
+            m3_pivot2_step1_a: "Go back to your cleaned data sheet",
+            m3_pivot2_step1_b: "Select your data range again",
+            m3_pivot2_step1_c: "Insert → PivotTable → New Worksheet",
+            m3_pivot2_step1_d: "Click OK",
+            m3_pivot2_step1_e: 'Rename it "Class"',
+            m3_pivot2_step2_title: "Configure for Class Analysis:",
+            m3_pivot2_step2_a: "Drag <code>Pclass</code> to <strong>Rows</strong>",
+            m3_pivot2_step2_b: "Drag <code>Survival_Status</code> to <strong>Columns</strong>",
+            m3_pivot2_step2_c: "Drag <code>PassengerId</code> to <strong>Values</strong>",
+            m3_pivot2_step2_d: "Make sure you are using <code>Count of PassengerId</code> in the field settings",
+            m3_pivot2_step3_title: "Format the Results:",
+            m3_pivot2_step3_a: "Right-click on values → Show Values As → % of Row Total",
+            m3_pivot2_step3_b: "Or create a calculated field for survival rate",
+            truth2_statement: "✅ CONFIRMED! First class: 63%, Second: 47%, Third: 24%",
+            truth2_insight: "Wealth literally bought survival.",
+            myth3_title: 'Myth #3: "Age was the strongest predictor of survival"',
+            m3_pivot3_title: "📋 Create Age Group Analysis:",
+            m3_pivot3_step1_title: "New pivot table:",
+            m3_pivot3_step1_a: "Insert → PivotTable → New Worksheet",
+            m3_pivot3_step1_b: "Click OK",
+            m3_pivot3_step1_c: 'Rename it "Age Group"',
+            m3_pivot3_step2_title: "Use Age Groups:",
+            m3_pivot3_step2_a: "Drag <code>Age_Group</code> to <strong>Rows</strong>",
+            m3_pivot3_step2_b: "Drag <code>Survival_Status</code> to <strong>Columns</strong>",
+            m3_pivot3_step2_c: "Drag <code>PassengerId</code> to <strong>Values</strong>",
+            m3_pivot3_step2_d: "Make sure you are using <code>Count of PassengerId</code> in the field settings",
+            m3_pivot3_step3_title: "Calculate percentages:",
+            m3_pivot3_step3_a: "Show Values As → % of Row Total",
+            m3_pivot3_step3_b: "Compare survival rates across age groups",
+            truth3_statement: "🚫 BUSTED! Gender was stronger than age!",
+            truth3_insight: "A woman in 3rd class had better odds than a man in 1st class.",
+            myth4_title: 'Myth #4: "Passengers from Cherbourg had better chances of survival"',
+            m3_pivot4_title: "📋 Create Port Origin Analysis:",
+            m3_pivot4_step1_title: "New pivot table:",
+            m3_pivot4_step1_a: "Insert → PivotTable → New Worksheet",
+            m3_pivot4_step1_b: "Click OK",
+            m3_pivot4_step1_c: 'Rename it "Origin"',
+            m3_pivot4_step2_title: "Use Port:",
+            m3_pivot4_step2_a: "Drag <code>Port</code> to <strong>Rows</strong>",
+            m3_pivot4_step2_b: "Drag <code>Survival_Status</code> to <strong>Columns</strong>",
+            m3_pivot4_step2_c: "Drag <code>PassengerId</code> to <strong>Values</strong>",
+            m3_pivot4_step2_d: "Make sure you are using <code>Count of PassengerId</code> in the field settings",
+            m3_pivot4_step3_title: "Calculate percentages:",
+            m3_pivot4_step3_a: "Show Values As → % of Row Total",
+            m3_pivot4_step3_b: "Compare survival rates across ports",
+            truth4_statement: "✅ CONFIRMED! Cherbourg passengers had the best survival rate!",
+            truth4_insight: "They were disproportionately first-class, wealthier, women and children, and had better proximity to lifeboats and information.",
+            checkpoint3_title: "✅ Checkpoint 3: Pivot Tables Mastered!",
+            check3_1: "Created Gender survival pivot table",
+            check3_2: "Created Class survival pivot table",
+            check3_3: "Created Age Group pivot table",
+            check3_4: "Created Port Origin pivot table",
+            check3_5: "Calculated survival percentages",
+
+            // Module 4
+            m4_title: "Data Visualization: Chart Selection Challenge",
+            m4_time: "40 minutes",
+            m4_scenario_title: "📈 The Ship Owner's Request",
+            m4_scenario_desc: "The White Star Line's board of directors wants to understand what happened. They've asked specific questions. Your job: Choose the RIGHT chart for each question.",
+            m4_q1_title: 'Question 1: "Show me survival rates by gender"',
+            chart_pie: "Pie Chart",
+            chart_column: "Column Chart ✓",
+            chart_bar: "Bar Chart",
+            chart_line: "Line Chart",
+            chart_stacked_column: "Stacked Column Chart ✓",
+            chart_scatter: "Scatter Plot",
+            chart_stacked_bar: "Stacked Bar Chart ✓",
+            why_column: "Why Column Chart?",
+            m4_q1_reason: "Comparing two distinct categories with percentages.",
+            build_it: "Build It:",
+            m4_q1_step1: "Select your Gender pivot table",
+            m4_q1_step2: "Select data range, including titles",
+            m4_q1_step3: "Do not select the Grand Total Column/Row",
+            m4_q1_step4: "Insert → Column Chart",
+            m4_q1_step5: "Format: Add data labels, title, remove gridlines",
+            m4_q1_step6: "Color (Optional): Blue for Male, Pink for Female (or your preference)",
+            m4_q1_step7: "Style (Optional): Change Chart Style",
+            m4_q2_title: 'Question 2: "How did class affect survival?"',
+            why_stacked_column: "Why Stacked Column?",
+            m4_q2_reason: "Comparing survival vs death within each class.",
+            m4_q2_step1: "Select your Class pivot table",
+            m4_q2_step2: "Select data range, including titles",
+            m4_q2_step3: "Do not select the Grand Total Column/Row",
+            m4_q2_step4: "Insert → Column Chart → Stacked",
+            m4_q2_step5: "Add percentage labels",
+            m4_q2_step6: "Format: Add data labels, title, remove gridlines",
+            m4_q2_step7: "Color (Optional): Different colors for Survived/Did Not Survive",
+            m4_q2_step8: "Style (Optional): Change Chart Style",
+            m4_q3_title: 'Question 3: "What was the age distribution?"',
+            m4_q3_reason: "Comparing survival vs death within each age group.",
+            m4_q3_step1: "Select your Age Group pivot table",
+            m4_q3_step2: "Select data range, including titles",
+            m4_q3_step3: "Do not select the Grand Total Column/Row",
+            m4_q3_step4: "Insert → Column Chart → Stacked",
+            m4_q3_step5: "Add percentage labels",
+            m4_q3_step6: "Format: Add data labels, title, remove gridlines",
+            m4_q3_step7: "Color (Optional): Different colors for different age groups",
+            m4_q3_step8: "Style (Optional): Change Chart Style",
+            m4_q4_title: 'Question 4: "What was the embarkation port distribution?"',
+            why_stacked_bar: "Why Stacked Bar Chart?",
+            m4_q4_reason: "Comparing survival vs death within each origin.",
+            m4_q4_step1: "Select your Origin/Port pivot table",
+            m4_q4_step2: "Select data range, including titles",
+            m4_q4_step3: "Do not select the Grand Total Column/Row",
+            m4_q4_step4: "Insert → Bar → Stacked Bar",
+            m4_q4_step5: "Add percentage labels",
+            m4_q4_step6: "Format: Add data labels, title, remove gridlines",
+            m4_q4_step7: "Color (Optional): Different colors for ports",
+            m4_q4_step8: "Style (Optional): Change Chart Style",
+            m4_extra_title: "Extra Data for Dashboard",
+            m4_extra_subtitle: "Total Survival Rate",
+            m4_extra_pivot_title: "📋 Create Pivot Table:",
+            m4_extra_step1_title: "Create new pivot:",
+            m4_extra_step1_a: "Go back to your cleaned data sheet",
+            m4_extra_step1_b: "Select your data range again",
+            m4_extra_step1_c: "Insert → PivotTable → New Worksheet",
+            m4_extra_step1_d: "Click OK",
+            m4_extra_step1_e: 'Rename it "Rates"',
+            m4_extra_step2_title: "Configure for Rate Analysis:",
+            m4_extra_step2_a: "Drag <code>Survival_Status</code> to <strong>Rows</strong>",
+            m4_extra_step2_b: "Drag <code>PassengerId</code> to <strong>Values</strong>",
+            m4_extra_step2_c: "Make sure you are using <code>Count of PassengerId</code> in the field settings",
+            m4_extra_step3_title: "Format the Results:",
+            m4_extra_step3_a: "Right-click on values → Show Values As → % of Column Total",
+            checkpoint4_title: "✅ Checkpoint 4: Charts Created!",
+            check4_1: "Created Gender survival chart",
+            check4_2: "Created Class survival chart",
+            check4_3: "Created Age Group chart",
+            check4_4: "Created Port Origin chart",
+            check4_5: "Created Rates pivot table",
+
+            // Module 5
+            m5_title: "Dashboard Assembly Workshop",
+            m5_time: "60 minutes",
+            m5_intro_title: "🎨 Creating Your Professional Dashboard",
+            m5_intro_desc: "Time to combine everything into an interactive story!",
+            setup: "Setup",
+            m5_setup_title: "Create Dashboard Sheet",
+            m5_setup_step1: 'Create new sheet named "Dashboard"',
+            m5_setup_step2: "Hide gridlines: View → Uncheck Gridlines",
+            m5_setup_step3: "Set zoom to 80% for more space",
+            layout: "Layout",
+            m5_layout_title: "Design Your Layout",
+            m5_layout_desc: "Suggested zones:",
+            m5_layout_top: "<strong>Top:</strong> Title and Key Metrics",
+            m5_layout_left: "<strong>Left:</strong> Slicers",
+            m5_layout_center: "<strong>Center:</strong> Main charts",
+            m5_layout_bottom: "<strong>Bottom:</strong> Supporting tables/insights (optional)",
+            slicers: "Slicers",
+            m5_slicers_title: "Add Interactive Filters",
+            m5_slicers_desc: "Make your dashboard interactive:",
+            m5_slicers_step1: "Click on the Gender pivot table/chart",
+            m5_slicers_step2: "PivotTable Analyze → Insert Slicer",
+            m5_slicers_step3: "Add slicers for:",
+            m5_slicers_gender: "Gender",
+            m5_slicers_class: "Class",
+            m5_slicers_age: "Age Group",
+            m5_slicers_port: "Embarked Port",
+            m5_slicers_step4: "Format slicers: Right-click → Size and Properties",
+            m5_slicers_step5: "On each slicer connect to all pivot tables: Right-click → Report Connections",
+            m5_slicers_step6: "Select all slicers <kbd>Ctrl+Click</kbd>",
+            m5_slicers_step7: "Copy <kbd>Ctrl+C</kbd>",
+            m5_slicers_step8: "Go to your Dashboard",
+            m5_slicers_step9: "Paste the slicers <kbd>Ctrl+V</kbd>",
+            m5_slicers_step10: "Select each one of the charts created, copy and paste on your dashboard",
+            m5_slicers_step11: "Change size, format, position, etc.",
+            m5_slicers_step12: "On the left panel insert a TextBox for the Mortality Rate <code>Did Not Survive</code>",
+            m5_slicers_step13: "Link it to your Rates Pivot Table <code class=\"formula-code\">=Rates!$B$4</code>",
+            m5_slicers_step14: "On the left panel insert a TextBox for the Survival Rate <code>Survived</code>",
+            m5_slicers_step15: "Link it to your Rates Pivot Table <code class=\"formula-code\">=Rates!$B$5</code>",
+            magic_moment: "Magic Moment:",
+            m5_slicers_tip: "When you click a slicer, ALL connected charts update instantly!",
+            polish: "Polish",
+            m5_polish_title: "Professional Touches",
+            m5_color_title: "Consistent Color Scheme:",
+            color_primary: "Primary",
+            color_accent: "Accent",
+            color_warning: "Warning",
+            color_danger: "Danger",
+            color_background: "Background",
+            m5_polish_step1: 'Add title: "Titanic Survival Analysis Dashboard"',
+            m5_polish_step2: "Include subtitle with your name and date",
+            m5_polish_step3: "Add key metrics boxes (Total Passengers, Survival Rate, etc.)",
+            m5_polish_step4: "Insert text box with 3 key insights",
+            m5_polish_step5: "Add data source citation",
+            m5_advanced_title: "🚀 Advanced Challenges (Optional)",
+            m5_adv1_title: "Dynamic Title",
+            m5_adv1_desc: "Create a cell formula that changes based on slicer selection",
+            hint: "Hint",
+            m5_adv2_title: "Survival Predictor",
+            m5_adv2_desc: "Build a formula that predicts survival based on multiple inputs",
+            m5_adv3_title: "Sparklines",
+            m5_adv3_desc: "Add mini trend charts showing survival by age",
+            m5_adv3_hint: "Insert → Sparklines → Line",
+            checkpoint5_title: "✅ Checkpoint 5: Dashboard Complete!",
+            check5_1: "Created dashboard sheet",
+            check5_2: "Added all charts",
+            check5_3: "Added slicers",
+            check5_4: "Connected slicers to all pivot tables",
+            check5_5: "Added key metrics",
+
+            // Module 6
+            m6_title: "Data Storytelling & Business Applications",
+            m6_time: "20 minutes",
+            m6_story_title: "📖 Crafting Your Data Story",
+            m6_story_desc: "Transform your dashboard into a compelling narrative using the Story Arc:",
+            arc_setup: "1. Setup",
+            arc_setup_text: '"On that fateful night, 2,224 souls were aboard..."',
+            arc_conflict: "2. Conflict",
+            arc_conflict_text: '"Only enough lifeboats for 1,178 people..."',
+            arc_investigation: "3. Investigation",
+            arc_investigation_text: '"Our analysis reveals three critical factors..."',
+            arc_climax: "4. Climax",
+            arc_climax_text: '"The data shows systematic inequality..."',
+            arc_resolution: "5. Resolution",
+            arc_resolution_text: '"Recommendations for future safety..."',
+            m6_final_title: "🎯 Your Final Data Story",
+            m6_headlines_title: "Compile Your Headlines:",
+            m6_headline1: "Primary finding (e.g., Gender trumped class)",
+            m6_headline2: "Supporting insight (e.g., 1st class men < 3rd class women)",
+            m6_headline3: "Surprising discovery",
+            m6_headline4: "Business recommendation",
+            generate_story_btn: "Generate My Story",
+            m6_apply_title: "💼 Apply This to Your Business",
+            app_sales_title: "Sales Dashboard",
+            app_sales_1: 'Replace "Survived" with "Converted"',
+            app_sales_2: 'Replace "Class" with "Product Tier"',
+            app_sales_3: 'Replace "Gender" with "Customer Segment"',
+            app_sales_insight: "Find which customer segments convert best",
+            app_hr_title: "HR Dashboard",
+            app_hr_1: 'Replace "Survived" with "Retained"',
+            app_hr_2: 'Replace "Class" with "Department"',
+            app_hr_3: 'Replace "Age" with "Tenure"',
+            app_hr_insight: "Identify retention patterns",
+            app_marketing_title: "Marketing Dashboard",
+            app_marketing_1: 'Replace "Survived" with "Engaged"',
+            app_marketing_2: 'Replace "Fare" with "Campaign Spend"',
+            app_marketing_3: 'Replace "Embarked" with "Channel"',
+            app_marketing_insight: "Optimize campaign targeting",
+            checkpoint6_title: "✅ Checkpoint 6: Workshop Complete!",
+            check6_1: "Identified key insights",
+            check6_2: "Created data story",
+            check6_3: "Understood business applications",
+            check6_4: "Ready to apply to own work",
+
+            // Next Steps
+            next_steps_title: "🚀 Your Next Steps",
+            today: "Today",
+            next_today_1: "Share your dashboard on LinkedIn",
+            next_today_2: "Tag #DataStorytelling #ExcelDashboard",
+            next_today_3: "Save your work and templates",
+            this_week: "This Week",
+            next_week_1: "Apply to your own work data",
+            next_week_2: "Try one of the practice datasets",
+            next_week_3: "Teach this to a colleague",
+            challenge_30: "30-Day Challenge",
+            next_30_1: "Build 3 dashboards",
+            next_30_2: "Learn Power Query",
+            next_30_3: "Explore Power BI basics",
+            resources_title: "📚 Additional Resources",
+            res_dataset_title: "Practice Dataset",
+            res_dataset_desc: "Titanic CSV data file",
+            res_quickref_title: "Quick Reference Guide",
+            res_quickref_desc: "Excel shortcuts and formulas",
+            res_formulas_title: "50 Excel Formulas",
+            res_formulas_desc: "Must-know formulas guide",
+            res_cert_title: "Certificate of Completion",
+            res_cert_desc: "Complete all modules to unlock",
+            congrats_title: "🎉 Congratulations!",
+            congrats_text: "You've just built your first interactive Excel dashboard! You've learned skills that will immediately impact your work. Remember: every dataset has a story. Your job is to find it and tell it well.",
+
+            // Certificate Modal
+            cert_modal_title: "📜 Certificate Name Verification",
+            cert_important: "⚠️ Important:",
+            cert_warning: "Your certificate can only be issued once. Please verify your full name carefully as it will appear on the certificate exactly as entered.",
+            cert_fullname_label: "Full Name (as it should appear on certificate)",
+            cert_fullname_placeholder: "Enter your full legal name",
+            cert_fullname_help: "Please enter your name exactly as you want it to appear.",
+            cert_confirm_label: "Confirm Full Name",
+            cert_confirm_placeholder: "Re-enter your full name",
+            cert_match_error: "Names do not match. Please verify.",
+            cert_verify_checkbox: "I verify that the name entered above is correct and understand that the certificate can only be issued once.",
+            cancel: "Cancel",
+            generate_cert_btn: "Generate Certificate",
+
+            // Help Panel
+            help_title: "Quick Help",
+            help_shortcuts_title: "Keyboard Shortcuts",
+            shortcut_table: "Create Table",
+            shortcut_pivot: "Insert PivotTable",
+            shortcut_chart: "Create Chart",
+            shortcut_filter: "Add Filters",
+            help_issues_title: "Common Issues",
+            help_issue1: "<strong>Pivot not updating?</strong> Right-click → Refresh",
+            help_issue2: "<strong>Slicer not working?</strong> Check Report Connections",
+            help_issue3: "<strong>Chart looks wrong?</strong> Check data range",
+            help_more_title: "Need More Help?",
+            help_more_text: "Check the materials section for guides or contact support.",
+            help_testing_title: "Testing Tools",
+            reset_progress_btn: "Reset All Progress",
+            reset_progress_text: "Use this to test the workshop from scratch."
+        },
+        es: {
+            // Navigation & Progress
+            nav_title: "📊 Taller de Dashboard Titanic",
+            progress_intro: "Introducción",
+            progress_cleaning: "Limpieza de Datos",
+            progress_pivot: "Tablas Dinámicas",
+            progress_viz: "Visualización",
+            progress_dashboard: "Dashboard",
+            progress_story: "Narrativa",
+            complete: "Completado",
+
+            // Hero Section
+            hero_title: "Narrativa de Datos con Excel",
+            hero_subtitle: "Construyendo un Dashboard Interactivo del Titanic",
+            hero_duration: "Duración: 3.5 Horas | Taller Individual Práctico",
+            hero_start: "Iniciar Taller",
+
+            // Poll Section
+            poll_title: "🎯 Desafío Inicial: Pon a Prueba tus Suposiciones",
+            poll_intro: "Antes de sumergirnos en los datos, probemos tus intuiciones sobre el desastre del Titanic.",
+            poll_q1: 'Afirmación 1: "Sobrevivieron más hombres que mujeres"',
+            poll_q2: 'Afirmación 2: "Los pasajeros de primera clase tuvieron la mayor tasa de supervivencia"',
+            poll_q3: 'Afirmación 3: "La edad fue el predictor más fuerte de supervivencia"',
+            "true": "Verdadero",
+            "false": "Falso",
+            poll_mission: "🔍 <strong>Tu Misión:</strong> Al final de este taller, usarás datos reales para descubrir la verdad detrás de estas afirmaciones y construirás un dashboard interactivo que cuente la historia completa.",
+
+            // Learning Objectives
+            objectives_title: "🎯 Objetivos de Aprendizaje",
+            obj_cleaning_title: "Limpieza de Datos",
+            obj_cleaning_desc: "Importar, limpiar y preparar datos desordenados del mundo real para análisis",
+            obj_pivot_title: "Dominio de Tablas Dinámicas",
+            obj_pivot_desc: "Crear tablas dinámicas y gráficos poderosos para insights instantáneos",
+            obj_dashboard_title: "Diseño de Dashboard",
+            obj_dashboard_desc: "Construir dashboards profesionales e interactivos con segmentadores",
+            obj_story_title: "Narrativa de Datos",
+            obj_story_desc: "Transformar números en narrativas empresariales convincentes",
+
+            // Materials
+            materials_title: "📁 Materiales del Taller",
+            materials_csv_title: "Dataset del Titanic (CSV)",
+            materials_csv_desc: "El dataset original desordenado",
+            download_csv: "Descargar CSV",
+            materials_ref_title: "Referencia Rápida",
+            materials_ref_desc: "Atajos y fórmulas de referencia",
+            download_pdf: "Descargar PDF",
+
+            // Module 1
+            module: "Módulo",
+            m1_title: "Bienvenida y La Historia del Titanic",
+            m1_time: "15 minutos",
+            m1_scene_title: "🚢 Preparando el Escenario",
+            m1_narrative1: "Es 15 de abril de 1912. El \"insumergible\" RMS Titanic acaba de chocar con un iceberg. En el caos que sigue, algunos pasajeros sobrevivirán mientras otros no. ¿Pero quiénes? ¿Y por qué?",
+            m1_narrative2: "Has sido contratado como analista de datos para investigar los factores que influyeron en la supervivencia. Tus hallazgos se utilizarán para mejorar las regulaciones de seguridad marítima.",
+            m1_preview_title: "📊 Vista Previa de los Datos",
+            m1_preview_desc: "Aquí hay una muestra del dataset del Titanic con el que trabajarás:",
+            m1_data_note: "📌 <strong>Nota:</strong> Observa los valores faltantes en Age (fila 5) y Cabin (múltiples filas) - ¡necesitarás manejarlos!",
+            m1_columns_title: "📊 Entendiendo las Columnas",
+            m1_columns_desc: "Cada columna en nuestro dataset cuenta parte de la historia:",
+            col_passengerid: "Identificador único",
+            col_survived: "0 = No, 1 = Sí",
+            col_pclass: "Clase del boleto (1, 2, 3)",
+            col_name: "Nombre del pasajero",
+            col_sex: "Género",
+            col_age: "Edad en años",
+            col_sibsp: "Hermanos/Cónyuges a bordo",
+            col_parch: "Padres/Hijos a bordo",
+            col_fare: "Precio del boleto",
+            col_embarked: "Puerto (C, Q, S)",
+            business_context: "💼 Contexto Empresarial",
+            m1_business_intro: "Esta estructura de datos refleja datos empresariales reales:",
+            m1_business_sales: "<strong>Datos de Ventas:</strong> ClienteID, Compra, Clase de Producto, Demografía",
+            m1_business_hr: "<strong>Datos de RRHH:</strong> EmpleadoID, Retenido, Departamento, Edad, Salario",
+            m1_business_marketing: "<strong>Datos de Marketing:</strong> CampañaID, Convertido, Canal, Presupuesto",
+            checkpoint1_title: "✅ Punto de Control 1: ¡Módulo Completado!",
+            check1_1: "Entendí la estructura del dataset",
+            check1_2: "Descargué el archivo CSV del Titanic",
+            check1_3: "Listo para comenzar la limpieza de datos",
+
+            // Module 2
+            m2_title: "Desafío del Detective de Datos",
+            m2_time: "40 minutos",
+            m2_investigation_title: "🔍 Tu Primera Investigación",
+            m2_investigation_desc: "Antes de limpiar los datos, aprendamos a detectar problemas de forma independiente. Tienes 5 minutos para explorar los datos crudos.",
+            m2_important_title: "⚠️ PRIMER PASO IMPORTANTE: Convertir CSV a Excel",
+            m2_convert_step1_title: "Abre el archivo titanic_raw.csv descargado:",
+            m2_convert_step1_a: "Haz doble clic en el archivo CSV (se abrirá en Excel)",
+            m2_convert_step1_b: "O clic derecho → Abrir con → Excel",
+            m2_convert_step2_title: "Guarda inmediatamente en formato Excel:",
+            m2_convert_step2_a: "Ve a <strong>Archivo → Guardar como</strong>",
+            m2_convert_step2_b: "Elige ubicación (tu carpeta del taller)",
+            m2_convert_step2_c: 'Cambia "Guardar como tipo" a <strong>Libro de Excel (*.xlsx)</strong>',
+            m2_convert_step2_d: "Nómbralo: <strong>titanic_workshop.xlsx</strong>",
+            m2_convert_step2_e: "Haz clic en Guardar",
+            m2_convert_step3_title: "Por qué es importante:",
+            m2_convert_step3_a: "Los archivos CSV no soportan múltiples hojas (necesarias para tablas dinámicas)",
+            m2_convert_step3_b: "Las funciones de Excel como segmentadores requieren formato .xlsx",
+            m2_convert_step3_c: "El formato y las fórmulas se preservan mejor en formato Excel",
+            m2_critical_warning: "🚨 Crítico:",
+            m2_critical_text: "¡Si omites este paso, no podrás crear tablas dinámicas en nuevas hojas ni agregar segmentadores después! Siempre trabaja en formato .xlsx, no .csv.",
+            m2_checklist_title: "Lista de Verificación de Calidad de Datos",
+            m2_missing_title: "Valores Faltantes Encontrados En:",
+            m2_missing_placeholder: "Lista de columnas con datos faltantes...",
+            m2_inconsistent_title: "Formatos Inconsistentes En:",
+            m2_inconsistent_placeholder: "Anota cualquier problema de formato...",
+            m2_outliers_title: "Valores Atípicos o Extraños:",
+            m2_outliers_placeholder: "¿Algo parece sospechoso?",
+            m2_unnecessary_title: "Columnas Que Podríamos No Necesitar:",
+            m2_unnecessary_placeholder: "¿Qué columnas no ayudarán a nuestro análisis?",
+            check_work_btn: "Verificar Tu Trabajo",
+            m2_cleaning_title: "🧹 Taller de Limpieza de Datos",
+            step: "Paso",
+            m2_step1_title: "Eliminar Columnas Innecesarias",
+            m2_step1_desc: "Elimina estas columnas que no ayudarán a nuestro análisis de supervivencia:",
+            m2_step1_col1: "<code>Name</code> - Columna D - Demasiado único, sin valor analítico",
+            m2_step1_col2: "<code>Ticket</code> - Columna I (será H después de eliminar Name)",
+            m2_step1_col3: "<code>Cabin</code> - Columna K (será I después de las eliminaciones anteriores)",
+            excel_steps: "📋 Pasos Detallados en Excel:",
+            m2_step1_inst1_title: "Elimina primero la columna Name:",
+            m2_step1_inst1_a: "Haz clic en el encabezado de columna <strong>D</strong> (Name)",
+            m2_step1_inst1_b: 'Clic derecho → Selecciona <strong>"Eliminar"</strong>',
+            m2_step1_inst2_title: "Elimina la columna Ticket (ahora en posición H):",
+            m2_step1_inst2_a: "Después de eliminar Name, Ticket se mueve de columna I a <strong>H</strong>",
+            m2_step1_inst2_b: "Haz clic en el encabezado de columna <strong>H</strong>",
+            m2_step1_inst2_c: "Clic derecho → Eliminar",
+            m2_step1_inst3_title: "Elimina la columna Cabin (ahora en posición I):",
+            m2_step1_inst3_a: "Después de las eliminaciones anteriores, Cabin se mueve a columna <strong>I</strong>",
+            m2_step1_inst3_b: "Haz clic en el encabezado de columna <strong>I</strong>",
+            m2_step1_inst3_c: "Clic derecho → Eliminar",
+            m2_step1_inst4_title: "Verifica tus columnas después de eliminar:",
+            m2_step1_inst4_a: "Ahora debes tener: A(PassengerId), B(Survived), C(Pclass), D(Sex), E(Age), F(SibSp), G(Parch), H(Fare), I(Embarked)",
+            m2_step1_inst4_b: "Total de 9 columnas restantes",
+            pro_tip: "💡 Importante:",
+            m2_step1_tip: "¡Las posiciones de las columnas se desplazan a la izquierda al eliminar! Siempre elimina de izquierda a derecha para evitar confusiones. Después de todas las eliminaciones, Age debe estar en la columna E.",
+            m2_step2_title: "Manejar Edades Faltantes",
+            m2_step2_desc: "Reemplaza las edades faltantes con la edad promedio:",
+            m2_step2_inst1_title: "Primero, calcula la edad promedio:",
+            m2_step2_inst1_a: "Haz clic en cualquier celda vacía (ej., celda K2)",
+            m2_step2_inst1_b: "Escribe: <code>=AVERAGE(E:E)</code> (Age ahora está en la columna E después de las eliminaciones)",
+            m2_step2_inst1_c: "Presiona <kbd>Enter</kbd> - anota este número (≈29.7)",
+            m2_step2_inst2_title: "Crea una columna auxiliar con edades completadas:",
+            m2_step2_inst2_a: "Haz clic en la celda J1 (primera columna vacía después de Embarked)",
+            m2_step2_inst2_b: "Escribe: <code>Age_Filled</code> como encabezado",
+            m2_step2_inst2_c: "Haz clic en la celda J2",
+            m2_step2_inst2_d: "Ingresa la fórmula: <code>=IF(ISBLANK(E2),29.7,E2)</code>",
+            m2_step2_inst2_e: "O usa el promedio dinámico: <code>=IF(ISBLANK(E2),AVERAGE(E:E),E2)</code>",
+            m2_step2_inst3_title: "Copia la fórmula hacia abajo:",
+            m2_step2_inst3_a: "Haz clic en la celda J2",
+            m2_step2_inst3_b: "Copiar (<kbd>Ctrl+C</kbd>)",
+            m2_step2_inst3_c: "Selecciona el rango J3:J891",
+            m2_step2_inst3_d: "Pegar (<kbd>Ctrl+V</kbd>)",
+            m2_step2_inst3_e: "<strong>Atajo:</strong> Doble clic en el controlador de relleno (pequeño cuadrado en la esquina inferior derecha de J2)",
+            m2_step2_inst4_title: "Reemplaza la columna Age original:",
+            m2_step2_inst4_a: "Selecciona la columna J (Age_Filled)",
+            m2_step2_inst4_b: "Copiar (<kbd>Ctrl+C</kbd>)",
+            m2_step2_inst4_c: "Haz clic en la columna E (Age)",
+            m2_step2_inst4_d: "Pegado Especial → Valores (<kbd>Alt+E+S+V</kbd>)",
+            m2_step2_inst4_e: "Elimina la columna J",
+            m2_step2_tip: "Después de las eliminaciones, Age está en la columna E, ¡no F! Siempre verifica las posiciones de tus columnas después de hacer cambios.",
+            m2_step3_title: "Crear Grupos de Edad",
+            m2_step3_desc: 'Agrega una nueva columna "Age_Group" con categorías:',
+            m2_step3_inst1_title: "Agrega el encabezado de columna:",
+            m2_step3_inst1_a: "Haz clic en la celda J1 (primera columna vacía después de las 9 columnas de datos)",
+            m2_step3_inst1_b: "Escribe: <code>Age_Group</code>",
+            m2_step3_inst1_c: "Presiona <kbd>Enter</kbd>",
+            m2_step3_inst2_title: "Ingresa la fórmula IF:",
+            m2_step3_inst2_a: "Haz clic en la celda J2",
+            m2_step3_inst2_b: 'Escribe exactamente: <code>=IF(E2<18,"Child",IF(E2<60,"Adult","Senior"))</code>',
+            m2_step3_inst2_c: "Nota: Usando E2 porque Age ahora está en la columna E",
+            m2_step3_inst2_d: "Presiona <kbd>Enter</kbd>",
+            m2_step3_inst3_title: "Entendiendo la fórmula:",
+            m2_step3_inst3_a: 'Si Age (E2) < 18 → "Child"',
+            m2_step3_inst3_b: 'Si no, si Age (E2) < 60 → "Adult"',
+            m2_step3_inst3_c: 'Si no → "Senior"',
+            m2_step3_inst4_title: "Aplica a todas las filas:",
+            m2_step3_inst4_a: "Haz clic en la celda J2",
+            m2_step3_inst4_b: "Mueve el cursor a la esquina inferior derecha (controlador de relleno)",
+            m2_step3_inst4_c: "Cuando el cursor se convierta en un signo +, doble clic",
+            m2_step3_inst4_d: "La fórmula se auto-rellena hasta la última fila con datos",
+            m2_step4_title: "Crear Etiquetas de Supervivencia",
+            m2_step4_desc: "Transforma 0/1 en texto legible:",
+            m2_step4_inst1_title: "Agrega nueva columna:",
+            m2_step4_inst1_a: "Haz clic en la celda K1 (junto a Age_Group)",
+            m2_step4_inst1_b: "Escribe: <code>Survival_Status</code>",
+            m2_step4_inst2_title: "Crea la fórmula:",
+            m2_step4_inst2_a: "Haz clic en la celda K2",
+            m2_step4_inst2_b: 'Escribe: <code>=IF(B2=1,"Survived","Did Not Survive")</code>',
+            m2_step4_inst2_c: "Nota: La columna Survived permanece en B",
+            m2_step4_inst2_d: "Presiona <kbd>Enter</kbd>",
+            m2_step4_inst3_title: "Rellena hacia abajo:",
+            m2_step4_inst3_a: "Doble clic en el controlador de relleno en K2",
+            m2_step4_inst3_b: "O selecciona K2:K891 y presiona <kbd>Ctrl+D</kbd>",
+            m2_step5_title: "Crear Puertos de Embarque",
+            m2_step5_desc: "Transforma C/S/Q en texto legible:",
+            m2_step5_inst1_title: "Agrega nueva columna:",
+            m2_step5_inst1_a: "Haz clic en la celda L1 (junto a Survival_Status)",
+            m2_step5_inst1_b: "Escribe: <code>Port</code>",
+            m2_step5_inst2_title: "Crea la fórmula:",
+            m2_step5_inst2_a: "Haz clic en la celda L2",
+            m2_step5_inst2_b: 'Escribe: <code>=IF(I2="C","Cherbourg",IF(I2="S","Southampton","Queenstown"))</code>',
+            m2_step5_inst2_c: "Nota: La columna Embarked permanece en I",
+            m2_step5_inst2_d: "Presiona <kbd>Enter</kbd>",
+            m2_step5_inst3_title: "Rellena hacia abajo:",
+            m2_step5_inst3_a: "Doble clic en el controlador de relleno en L2",
+            m2_step5_inst3_b: "O selecciona L2:L891 y presiona <kbd>Ctrl+D</kbd>",
+            m2_step6_title: "Eliminar Filas Vacías (Embarked)",
+            m2_step6_desc: "Encuentra y elimina filas con valores Embarked faltantes:",
+            m2_step6_inst1_title: "Aplica filtro:",
+            m2_step6_inst1_a: "Selecciona todos los datos (<kbd>Ctrl+A</kbd>)",
+            m2_step6_inst1_b: "Pestaña Datos → Filtro (o <kbd>Ctrl+Shift+L</kbd>)",
+            m2_step6_inst2_title: "Filtra por espacios en blanco en la columna Embarked:",
+            m2_step6_inst2_a: "Haz clic en la flecha desplegable en la columna I (Embarked)",
+            m2_step6_inst2_b: "Nota: Embarked ahora está en la columna I después de las eliminaciones",
+            m2_step6_inst2_c: 'Desmarca "Seleccionar todo"',
+            m2_step6_inst2_d: 'Marca solo "(Vacíos)"',
+            m2_step6_inst2_e: "Haz clic en Aceptar",
+            m2_step6_inst3_title: "Elimina las filas en blanco:",
+            m2_step6_inst3_a: "Selecciona todas las filas visibles (los espacios filtrados)",
+            m2_step6_inst3_b: "Clic derecho en los números de fila → Eliminar Fila",
+            m2_step6_inst4_title: "Elimina el filtro:",
+            m2_step6_inst4_a: "Datos → Borrar (o haz clic en el botón Filtro de nuevo)",
+            final_check: "Verificación Final",
+            m2_final_title: "Verifica Tu Estructura de Columnas",
+            m2_final_desc: "Después de todos los pasos de limpieza, tus columnas deben ser:",
+            column: "Columna",
+            content: "Contenido",
+            data_type: "Tipo de Dato",
+            type_number: "Número",
+            type_01: "0 o 1",
+            type_123: "1, 2, o 3",
+            type_number_noblanks: "Número (sin vacíos)",
+            type_decimal: "Decimal",
+            total: "💡 Total:",
+            m2_final_tip: "Debes tener 12 columnas y aproximadamente 889 filas (después de eliminar vacíos).",
+            checkpoint2_title: "✅ Punto de Control 2: ¡Datos Limpios!",
+            check2_1: "Eliminé 3 columnas innecesarias",
+            check2_2: "Completé las edades faltantes",
+            check2_3: "Creé la columna Age_Group",
+            check2_4: "Creé la columna Survival_Status",
+            check2_5: "Creé la columna Port de origen",
+            m2_business_sales: "<strong>En Análisis de Ventas:</strong> Limpiarías nombres de productos, estandarizarías categorías, manejarías precios faltantes",
+            m2_business_hr: "<strong>En Análisis de RRHH:</strong> Categorizarías niveles de experiencia, estandarizarías títulos de trabajo, completarías departamentos faltantes",
+
+            // Module 3
+            m3_title: "Cazadores de Mitos: Análisis Exploratorio",
+            m3_time: "30 minutos",
+            m3_myths_title: "🎭 ¡Hora de Derribar Algunos Mitos!",
+            m3_myths_desc: "¿Recuerdas esas suposiciones del principio? Usemos tablas dinámicas para encontrar la verdad.",
+            myth1_title: 'Mito #1: "Sobrevivieron más hombres que mujeres"',
+            your_investigation: "Tu Investigación:",
+            m3_pivot1_title: "📋 Pasos Detallados para Crear Tu Primera Tabla Dinámica:",
+            m3_pivot1_step1_title: "Selecciona tus datos:",
+            m3_pivot1_step1_a: "Haz clic en cualquier lugar de tus datos limpios",
+            m3_pivot1_step1_b: "Presiona <kbd>Ctrl+A</kbd> para seleccionar todos los datos",
+            m3_pivot1_step1_c: "O selecciona manualmente el rango A1:K889",
+            m3_pivot1_step2_title: "Insertar Tabla Dinámica:",
+            m3_pivot1_step2_a: "Ve a la pestaña <strong>Insertar</strong>",
+            m3_pivot1_step2_b: 'Haz clic en <strong>Tabla dinámica</strong> (extremo izquierdo)',
+            m3_pivot1_step2_c: 'En el cuadro de diálogo, elige "Nueva hoja de cálculo"',
+            m3_pivot1_step2_d: "Haz clic en Aceptar",
+            m3_pivot1_step2_e: 'Renómbrala "Gender"',
+            m3_pivot1_step3_title: "Construye la Tabla Dinámica:",
+            m3_pivot1_step3_a: "En el panel Campos de tabla dinámica (lado derecho):",
+            m3_pivot1_step3_b: "Arrastra <code>Sex</code> al área de <strong>Filas</strong>",
+            m3_pivot1_step3_c: "Arrastra <code>Survival_Status</code> al área de <strong>Columnas</strong>",
+            m3_pivot1_step3_d: "Arrastra <code>PassengerId</code> al área de <strong>Valores</strong>",
+            m3_pivot1_step3_e: "Asegúrate de usar <code>Cuenta de PassengerId</code> en la configuración del campo",
+            m3_pivot1_step3_f: 'Debe mostrar "Cuenta de PassengerId"',
+            m3_pivot1_step4_title: "Agregar Cálculo de Tasa de Supervivencia:",
+            m3_pivot1_step4_a: "Clic derecho en cualquier valor de la tabla dinámica",
+            m3_pivot1_step4_b: 'Selecciona "Mostrar valores como"',
+            m3_pivot1_step4_c: 'Elige "% del total de fila"',
+            m3_pivot1_step4_d: "Esto muestra el porcentaje de supervivencia por género",
+            m3_pivot1_step5_title: "Alternativa: Cálculo Manual:",
+            m3_pivot1_step5_a: "Anota los conteos para cada género",
+            m3_pivot1_step5_b: "En una celda junto a la tabla dinámica, calcula:",
+            m3_pivot1_step5_c: "<code>=Sobrevivieron_Conteo/(Sobrevivieron_Conteo+No_Sobrevivieron_Conteo)*100</code>",
+            reveal_truth: "Revelar la Verdad",
+            truth1_statement: "🚫 ¡DESMENTIDO! ¡Las mujeres tuvieron 74% de supervivencia vs 19% para los hombres!",
+            truth1_insight: '"Mujeres y niños primero" fue real.',
+            myth2_title: 'Mito #2: "Los pasajeros de primera clase tuvieron la mayor tasa de supervivencia"',
+            m3_pivot2_title: "📋 Crea Tu Segunda Tabla Dinámica:",
+            m3_pivot2_step1_title: "Crea nueva tabla dinámica:",
+            m3_pivot2_step1_a: "Regresa a tu hoja de datos limpios",
+            m3_pivot2_step1_b: "Selecciona tu rango de datos de nuevo",
+            m3_pivot2_step1_c: "Insertar → Tabla dinámica → Nueva hoja de cálculo",
+            m3_pivot2_step1_d: "Haz clic en Aceptar",
+            m3_pivot2_step1_e: 'Renómbrala "Class"',
+            m3_pivot2_step2_title: "Configura para Análisis de Clase:",
+            m3_pivot2_step2_a: "Arrastra <code>Pclass</code> a <strong>Filas</strong>",
+            m3_pivot2_step2_b: "Arrastra <code>Survival_Status</code> a <strong>Columnas</strong>",
+            m3_pivot2_step2_c: "Arrastra <code>PassengerId</code> a <strong>Valores</strong>",
+            m3_pivot2_step2_d: "Asegúrate de usar <code>Cuenta de PassengerId</code> en la configuración del campo",
+            m3_pivot2_step3_title: "Formatea los Resultados:",
+            m3_pivot2_step3_a: "Clic derecho en valores → Mostrar valores como → % del total de fila",
+            m3_pivot2_step3_b: "O crea un campo calculado para la tasa de supervivencia",
+            truth2_statement: "✅ ¡CONFIRMADO! Primera clase: 63%, Segunda: 47%, Tercera: 24%",
+            truth2_insight: "La riqueza literalmente compró supervivencia.",
+            myth3_title: 'Mito #3: "La edad fue el predictor más fuerte de supervivencia"',
+            m3_pivot3_title: "📋 Crea Análisis de Grupo de Edad:",
+            m3_pivot3_step1_title: "Nueva tabla dinámica:",
+            m3_pivot3_step1_a: "Insertar → Tabla dinámica → Nueva hoja de cálculo",
+            m3_pivot3_step1_b: "Haz clic en Aceptar",
+            m3_pivot3_step1_c: 'Renómbrala "Age Group"',
+            m3_pivot3_step2_title: "Usa Grupos de Edad:",
+            m3_pivot3_step2_a: "Arrastra <code>Age_Group</code> a <strong>Filas</strong>",
+            m3_pivot3_step2_b: "Arrastra <code>Survival_Status</code> a <strong>Columnas</strong>",
+            m3_pivot3_step2_c: "Arrastra <code>PassengerId</code> a <strong>Valores</strong>",
+            m3_pivot3_step2_d: "Asegúrate de usar <code>Cuenta de PassengerId</code> en la configuración del campo",
+            m3_pivot3_step3_title: "Calcula porcentajes:",
+            m3_pivot3_step3_a: "Mostrar valores como → % del total de fila",
+            m3_pivot3_step3_b: "Compara las tasas de supervivencia entre grupos de edad",
+            truth3_statement: "🚫 ¡DESMENTIDO! ¡El género fue más fuerte que la edad!",
+            truth3_insight: "Una mujer en 3ra clase tenía mejores probabilidades que un hombre en 1ra clase.",
+            myth4_title: 'Mito #4: "Los pasajeros de Cherbourg tenían mejores posibilidades de sobrevivir"',
+            m3_pivot4_title: "📋 Crea Análisis de Puerto de Origen:",
+            m3_pivot4_step1_title: "Nueva tabla dinámica:",
+            m3_pivot4_step1_a: "Insertar → Tabla dinámica → Nueva hoja de cálculo",
+            m3_pivot4_step1_b: "Haz clic en Aceptar",
+            m3_pivot4_step1_c: 'Renómbrala "Origin"',
+            m3_pivot4_step2_title: "Usa Puerto:",
+            m3_pivot4_step2_a: "Arrastra <code>Port</code> a <strong>Filas</strong>",
+            m3_pivot4_step2_b: "Arrastra <code>Survival_Status</code> a <strong>Columnas</strong>",
+            m3_pivot4_step2_c: "Arrastra <code>PassengerId</code> a <strong>Valores</strong>",
+            m3_pivot4_step2_d: "Asegúrate de usar <code>Cuenta de PassengerId</code> en la configuración del campo",
+            m3_pivot4_step3_title: "Calcula porcentajes:",
+            m3_pivot4_step3_a: "Mostrar valores como → % del total de fila",
+            m3_pivot4_step3_b: "Compara las tasas de supervivencia entre puertos",
+            truth4_statement: "✅ ¡CONFIRMADO! ¡Los pasajeros de Cherbourg tuvieron la mejor tasa de supervivencia!",
+            truth4_insight: "Eran desproporcionadamente de primera clase, más ricos, mujeres y niños, y tenían mejor proximidad a los botes salvavidas e información.",
+            checkpoint3_title: "✅ Punto de Control 3: ¡Tablas Dinámicas Dominadas!",
+            check3_1: "Creé la tabla dinámica de supervivencia por Género",
+            check3_2: "Creé la tabla dinámica de supervivencia por Clase",
+            check3_3: "Creé la tabla dinámica de Grupo de Edad",
+            check3_4: "Creé la tabla dinámica de Puerto de Origen",
+            check3_5: "Calculé porcentajes de supervivencia",
+
+            // Module 4
+            m4_title: "Visualización de Datos: Desafío de Selección de Gráficos",
+            m4_time: "40 minutos",
+            m4_scenario_title: "📈 La Solicitud del Propietario del Barco",
+            m4_scenario_desc: "La junta directiva de White Star Line quiere entender qué pasó. Han hecho preguntas específicas. Tu trabajo: Elegir el gráfico CORRECTO para cada pregunta.",
+            m4_q1_title: 'Pregunta 1: "Muéstrame las tasas de supervivencia por género"',
+            chart_pie: "Gráfico Circular",
+            chart_column: "Gráfico de Columnas ✓",
+            chart_bar: "Gráfico de Barras",
+            chart_line: "Gráfico de Líneas",
+            chart_stacked_column: "Columnas Apiladas ✓",
+            chart_scatter: "Gráfico de Dispersión",
+            chart_stacked_bar: "Barras Apiladas ✓",
+            why_column: "¿Por qué Gráfico de Columnas?",
+            m4_q1_reason: "Comparando dos categorías distintas con porcentajes.",
+            build_it: "Constrúyelo:",
+            m4_q1_step1: "Selecciona tu tabla dinámica de Género",
+            m4_q1_step2: "Selecciona el rango de datos, incluyendo títulos",
+            m4_q1_step3: "No selecciones la Columna/Fila de Total General",
+            m4_q1_step4: "Insertar → Gráfico de columnas",
+            m4_q1_step5: "Formato: Agrega etiquetas de datos, título, elimina líneas de cuadrícula",
+            m4_q1_step6: "Color (Opcional): Azul para Hombre, Rosa para Mujer (o tu preferencia)",
+            m4_q1_step7: "Estilo (Opcional): Cambiar Estilo de Gráfico",
+            m4_q2_title: 'Pregunta 2: "¿Cómo afectó la clase a la supervivencia?"',
+            why_stacked_column: "¿Por qué Columnas Apiladas?",
+            m4_q2_reason: "Comparando supervivencia vs muerte dentro de cada clase.",
+            m4_q2_step1: "Selecciona tu tabla dinámica de Clase",
+            m4_q2_step2: "Selecciona el rango de datos, incluyendo títulos",
+            m4_q2_step3: "No selecciones la Columna/Fila de Total General",
+            m4_q2_step4: "Insertar → Gráfico de columnas → Apiladas",
+            m4_q2_step5: "Agrega etiquetas de porcentaje",
+            m4_q2_step6: "Formato: Agrega etiquetas de datos, título, elimina líneas de cuadrícula",
+            m4_q2_step7: "Color (Opcional): Diferentes colores para Sobrevivió/No Sobrevivió",
+            m4_q2_step8: "Estilo (Opcional): Cambiar Estilo de Gráfico",
+            m4_q3_title: 'Pregunta 3: "¿Cuál fue la distribución de edades?"',
+            m4_q3_reason: "Comparando supervivencia vs muerte dentro de cada grupo de edad.",
+            m4_q3_step1: "Selecciona tu tabla dinámica de Grupo de Edad",
+            m4_q3_step2: "Selecciona el rango de datos, incluyendo títulos",
+            m4_q3_step3: "No selecciones la Columna/Fila de Total General",
+            m4_q3_step4: "Insertar → Gráfico de columnas → Apiladas",
+            m4_q3_step5: "Agrega etiquetas de porcentaje",
+            m4_q3_step6: "Formato: Agrega etiquetas de datos, título, elimina líneas de cuadrícula",
+            m4_q3_step7: "Color (Opcional): Diferentes colores para diferentes grupos de edad",
+            m4_q3_step8: "Estilo (Opcional): Cambiar Estilo de Gráfico",
+            m4_q4_title: 'Pregunta 4: "¿Cuál fue la distribución de puertos de embarque?"',
+            why_stacked_bar: "¿Por qué Barras Apiladas?",
+            m4_q4_reason: "Comparando supervivencia vs muerte dentro de cada origen.",
+            m4_q4_step1: "Selecciona tu tabla dinámica de Origen/Puerto",
+            m4_q4_step2: "Selecciona el rango de datos, incluyendo títulos",
+            m4_q4_step3: "No selecciones la Columna/Fila de Total General",
+            m4_q4_step4: "Insertar → Barras → Barras Apiladas",
+            m4_q4_step5: "Agrega etiquetas de porcentaje",
+            m4_q4_step6: "Formato: Agrega etiquetas de datos, título, elimina líneas de cuadrícula",
+            m4_q4_step7: "Color (Opcional): Diferentes colores para puertos",
+            m4_q4_step8: "Estilo (Opcional): Cambiar Estilo de Gráfico",
+            m4_extra_title: "Datos Extra para el Dashboard",
+            m4_extra_subtitle: "Tasa de Supervivencia Total",
+            m4_extra_pivot_title: "📋 Crear Tabla Dinámica:",
+            m4_extra_step1_title: "Crea nueva tabla dinámica:",
+            m4_extra_step1_a: "Regresa a tu hoja de datos limpios",
+            m4_extra_step1_b: "Selecciona tu rango de datos de nuevo",
+            m4_extra_step1_c: "Insertar → Tabla dinámica → Nueva hoja de cálculo",
+            m4_extra_step1_d: "Haz clic en Aceptar",
+            m4_extra_step1_e: 'Renómbrala "Rates"',
+            m4_extra_step2_title: "Configura para Análisis de Tasas:",
+            m4_extra_step2_a: "Arrastra <code>Survival_Status</code> a <strong>Filas</strong>",
+            m4_extra_step2_b: "Arrastra <code>PassengerId</code> a <strong>Valores</strong>",
+            m4_extra_step2_c: "Asegúrate de usar <code>Cuenta de PassengerId</code> en la configuración del campo",
+            m4_extra_step3_title: "Formatea los Resultados:",
+            m4_extra_step3_a: "Clic derecho en valores → Mostrar valores como → % del total de columna",
+            checkpoint4_title: "✅ Punto de Control 4: ¡Gráficos Creados!",
+            check4_1: "Creé el gráfico de supervivencia por Género",
+            check4_2: "Creé el gráfico de supervivencia por Clase",
+            check4_3: "Creé el gráfico de Grupo de Edad",
+            check4_4: "Creé el gráfico de Puerto de Origen",
+            check4_5: "Creé la tabla dinámica de Tasas",
+
+            // Module 5
+            m5_title: "Taller de Ensamblaje de Dashboard",
+            m5_time: "60 minutos",
+            m5_intro_title: "🎨 Creando Tu Dashboard Profesional",
+            m5_intro_desc: "¡Es hora de combinar todo en una historia interactiva!",
+            setup: "Configuración",
+            m5_setup_title: "Crear Hoja de Dashboard",
+            m5_setup_step1: 'Crea una nueva hoja llamada "Dashboard"',
+            m5_setup_step2: "Oculta las líneas de cuadrícula: Vista → Desmarca Líneas de cuadrícula",
+            m5_setup_step3: "Establece el zoom al 80% para más espacio",
+            layout: "Diseño",
+            m5_layout_title: "Diseña Tu Distribución",
+            m5_layout_desc: "Zonas sugeridas:",
+            m5_layout_top: "<strong>Arriba:</strong> Título y Métricas Clave",
+            m5_layout_left: "<strong>Izquierda:</strong> Segmentadores",
+            m5_layout_center: "<strong>Centro:</strong> Gráficos principales",
+            m5_layout_bottom: "<strong>Abajo:</strong> Tablas/insights de apoyo (opcional)",
+            slicers: "Segmentadores",
+            m5_slicers_title: "Agregar Filtros Interactivos",
+            m5_slicers_desc: "Haz tu dashboard interactivo:",
+            m5_slicers_step1: "Haz clic en la tabla dinámica/gráfico de Género",
+            m5_slicers_step2: "Analizar tabla dinámica → Insertar Segmentador",
+            m5_slicers_step3: "Agrega segmentadores para:",
+            m5_slicers_gender: "Género",
+            m5_slicers_class: "Clase",
+            m5_slicers_age: "Grupo de Edad",
+            m5_slicers_port: "Puerto de Embarque",
+            m5_slicers_step4: "Formatea los segmentadores: Clic derecho → Tamaño y Propiedades",
+            m5_slicers_step5: "En cada segmentador conecta a todas las tablas dinámicas: Clic derecho → Conexiones de informe",
+            m5_slicers_step6: "Selecciona todos los segmentadores <kbd>Ctrl+Clic</kbd>",
+            m5_slicers_step7: "Copiar <kbd>Ctrl+C</kbd>",
+            m5_slicers_step8: "Ve a tu Dashboard",
+            m5_slicers_step9: "Pega los segmentadores <kbd>Ctrl+V</kbd>",
+            m5_slicers_step10: "Selecciona cada uno de los gráficos creados, copia y pega en tu dashboard",
+            m5_slicers_step11: "Cambia tamaño, formato, posición, etc.",
+            m5_slicers_step12: "En el panel izquierdo inserta un Cuadro de Texto para la Tasa de Mortalidad <code>Did Not Survive</code>",
+            m5_slicers_step13: "Vincúlalo a tu Tabla Dinámica de Tasas <code class=\"formula-code\">=Rates!$B$4</code>",
+            m5_slicers_step14: "En el panel izquierdo inserta un Cuadro de Texto para la Tasa de Supervivencia <code>Survived</code>",
+            m5_slicers_step15: "Vincúlalo a tu Tabla Dinámica de Tasas <code class=\"formula-code\">=Rates!$B$5</code>",
+            magic_moment: "Momento Mágico:",
+            m5_slicers_tip: "¡Cuando haces clic en un segmentador, TODOS los gráficos conectados se actualizan instantáneamente!",
+            polish: "Pulir",
+            m5_polish_title: "Toques Profesionales",
+            m5_color_title: "Esquema de Colores Consistente:",
+            color_primary: "Primario",
+            color_accent: "Acento",
+            color_warning: "Advertencia",
+            color_danger: "Peligro",
+            color_background: "Fondo",
+            m5_polish_step1: 'Agrega título: "Dashboard de Análisis de Supervivencia del Titanic"',
+            m5_polish_step2: "Incluye subtítulo con tu nombre y fecha",
+            m5_polish_step3: "Agrega cajas de métricas clave (Total de Pasajeros, Tasa de Supervivencia, etc.)",
+            m5_polish_step4: "Inserta cuadro de texto con 3 insights clave",
+            m5_polish_step5: "Agrega citación de fuente de datos",
+            m5_advanced_title: "🚀 Desafíos Avanzados (Opcional)",
+            m5_adv1_title: "Título Dinámico",
+            m5_adv1_desc: "Crea una fórmula de celda que cambie según la selección del segmentador",
+            hint: "Pista",
+            m5_adv2_title: "Predictor de Supervivencia",
+            m5_adv2_desc: "Construye una fórmula que prediga supervivencia basada en múltiples entradas",
+            m5_adv3_title: "Minigráficos",
+            m5_adv3_desc: "Agrega mini gráficos de tendencia mostrando supervivencia por edad",
+            m5_adv3_hint: "Insertar → Minigráficos → Línea",
+            checkpoint5_title: "✅ Punto de Control 5: ¡Dashboard Completado!",
+            check5_1: "Creé la hoja de dashboard",
+            check5_2: "Agregué todos los gráficos",
+            check5_3: "Agregué segmentadores",
+            check5_4: "Conecté segmentadores a todas las tablas dinámicas",
+            check5_5: "Agregué métricas clave",
+
+            // Module 6
+            m6_title: "Narrativa de Datos y Aplicaciones Empresariales",
+            m6_time: "20 minutos",
+            m6_story_title: "📖 Creando Tu Historia de Datos",
+            m6_story_desc: "Transforma tu dashboard en una narrativa convincente usando el Arco Narrativo:",
+            arc_setup: "1. Configuración",
+            arc_setup_text: '"En esa fatídica noche, 2,224 almas estaban a bordo..."',
+            arc_conflict: "2. Conflicto",
+            arc_conflict_text: '"Solo suficientes botes salvavidas para 1,178 personas..."',
+            arc_investigation: "3. Investigación",
+            arc_investigation_text: '"Nuestro análisis revela tres factores críticos..."',
+            arc_climax: "4. Clímax",
+            arc_climax_text: '"Los datos muestran desigualdad sistemática..."',
+            arc_resolution: "5. Resolución",
+            arc_resolution_text: '"Recomendaciones para seguridad futura..."',
+            m6_final_title: "🎯 Tu Historia de Datos Final",
+            m6_headlines_title: "Compila Tus Titulares:",
+            m6_headline1: "Hallazgo principal (ej., El género superó a la clase)",
+            m6_headline2: "Insight de apoyo (ej., Hombres 1ra clase < Mujeres 3ra clase)",
+            m6_headline3: "Descubrimiento sorprendente",
+            m6_headline4: "Recomendación empresarial",
+            generate_story_btn: "Generar Mi Historia",
+            m6_apply_title: "💼 Aplica Esto a Tu Negocio",
+            app_sales_title: "Dashboard de Ventas",
+            app_sales_1: 'Reemplaza "Survived" con "Convertido"',
+            app_sales_2: 'Reemplaza "Class" con "Nivel de Producto"',
+            app_sales_3: 'Reemplaza "Gender" con "Segmento de Cliente"',
+            app_sales_insight: "Encuentra qué segmentos de clientes convierten mejor",
+            app_hr_title: "Dashboard de RRHH",
+            app_hr_1: 'Reemplaza "Survived" con "Retenido"',
+            app_hr_2: 'Reemplaza "Class" con "Departamento"',
+            app_hr_3: 'Reemplaza "Age" con "Antigüedad"',
+            app_hr_insight: "Identifica patrones de retención",
+            app_marketing_title: "Dashboard de Marketing",
+            app_marketing_1: 'Reemplaza "Survived" con "Comprometido"',
+            app_marketing_2: 'Reemplaza "Fare" con "Gasto de Campaña"',
+            app_marketing_3: 'Reemplaza "Embarked" con "Canal"',
+            app_marketing_insight: "Optimiza la segmentación de campañas",
+            checkpoint6_title: "✅ Punto de Control 6: ¡Taller Completado!",
+            check6_1: "Identifiqué insights clave",
+            check6_2: "Creé la historia de datos",
+            check6_3: "Entendí las aplicaciones empresariales",
+            check6_4: "Listo para aplicar a mi propio trabajo",
+
+            // Next Steps
+            next_steps_title: "🚀 Tus Próximos Pasos",
+            today: "Hoy",
+            next_today_1: "Comparte tu dashboard en LinkedIn",
+            next_today_2: "Etiqueta #DataStorytelling #ExcelDashboard",
+            next_today_3: "Guarda tu trabajo y plantillas",
+            this_week: "Esta Semana",
+            next_week_1: "Aplica a tus propios datos de trabajo",
+            next_week_2: "Prueba uno de los datasets de práctica",
+            next_week_3: "Enseña esto a un colega",
+            challenge_30: "Desafío de 30 Días",
+            next_30_1: "Construye 3 dashboards",
+            next_30_2: "Aprende Power Query",
+            next_30_3: "Explora lo básico de Power BI",
+            resources_title: "📚 Recursos Adicionales",
+            res_dataset_title: "Dataset de Práctica",
+            res_dataset_desc: "Archivo de datos CSV del Titanic",
+            res_quickref_title: "Guía de Referencia Rápida",
+            res_quickref_desc: "Atajos y fórmulas de Excel",
+            res_formulas_title: "50 Fórmulas de Excel",
+            res_formulas_desc: "Guía de fórmulas esenciales",
+            res_cert_title: "Certificado de Finalización",
+            res_cert_desc: "Completa todos los módulos para desbloquear",
+            congrats_title: "🎉 ¡Felicitaciones!",
+            congrats_text: "¡Acabas de construir tu primer dashboard interactivo de Excel! Has aprendido habilidades que impactarán inmediatamente tu trabajo. Recuerda: cada dataset tiene una historia. Tu trabajo es encontrarla y contarla bien.",
+
+            // Certificate Modal
+            cert_modal_title: "📜 Verificación de Nombre del Certificado",
+            cert_important: "⚠️ Importante:",
+            cert_warning: "Tu certificado solo puede emitirse una vez. Por favor verifica tu nombre completo cuidadosamente ya que aparecerá en el certificado exactamente como se ingresó.",
+            cert_fullname_label: "Nombre Completo (como debe aparecer en el certificado)",
+            cert_fullname_placeholder: "Ingresa tu nombre legal completo",
+            cert_fullname_help: "Por favor ingresa tu nombre exactamente como quieres que aparezca.",
+            cert_confirm_label: "Confirmar Nombre Completo",
+            cert_confirm_placeholder: "Re-ingresa tu nombre completo",
+            cert_match_error: "Los nombres no coinciden. Por favor verifica.",
+            cert_verify_checkbox: "Verifico que el nombre ingresado arriba es correcto y entiendo que el certificado solo puede emitirse una vez.",
+            cancel: "Cancelar",
+            generate_cert_btn: "Generar Certificado",
+
+            // Help Panel
+            help_title: "Ayuda Rápida",
+            help_shortcuts_title: "Atajos de Teclado",
+            shortcut_table: "Crear Tabla",
+            shortcut_pivot: "Insertar Tabla Dinámica",
+            shortcut_chart: "Crear Gráfico",
+            shortcut_filter: "Agregar Filtros",
+            help_issues_title: "Problemas Comunes",
+            help_issue1: "<strong>¿La tabla dinámica no se actualiza?</strong> Clic derecho → Actualizar",
+            help_issue2: "<strong>¿El segmentador no funciona?</strong> Verifica las Conexiones de informe",
+            help_issue3: "<strong>¿El gráfico se ve mal?</strong> Verifica el rango de datos",
+            help_more_title: "¿Necesitas Más Ayuda?",
+            help_more_text: "Revisa la sección de materiales para guías o contacta soporte.",
+            help_testing_title: "Herramientas de Prueba",
+            reset_progress_btn: "Reiniciar Todo el Progreso",
+            reset_progress_text: "Usa esto para probar el taller desde cero."
+        }
+    };
+
+    // Current language
+    let currentLang = 'en';
+
+    // Set language function
+    function setLanguage(lang) {
+        currentLang = lang;
+
+        // Update button states
+        document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+        document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+
+        // Update all elements with data-i18n attribute
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (translations[lang][key]) {
+                el.innerHTML = translations[lang][key];
+            }
+        });
+
+        // Update placeholders
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+            const key = el.getAttribute('data-i18n-placeholder');
+            if (translations[lang][key]) {
+                el.placeholder = translations[lang][key];
+            }
+        });
+
+        // Save preference
+        localStorage.setItem('workshop-language', lang);
+    }
+
+    // Initialize language on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        const savedLang = localStorage.getItem('workshop-language') || 'en';
+        setLanguage(savedLang);
+    });
+    </script>
+</body>
+</html>

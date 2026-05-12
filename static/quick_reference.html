@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Reference Guide - Titanic Dashboard Workshop</title>
+    <style>
+        @media print {
+            body { margin: 0; }
+            .page-break { page-break-before: always; }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: #f5f5f5;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #2E86AB;
+        }
+
+        .header h1 {
+            color: #2E86AB;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section h2 {
+            color: #2E86AB;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .section h3 {
+            color: #A23B72;
+            font-size: 1.3em;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+        }
+
+        th {
+            background: #2E86AB;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        tr:hover {
+            background: #f9f9f9;
+        }
+
+        kbd {
+            background: #f4f4f4;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            padding: 2px 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            box-shadow: 0 1px 0 rgba(0,0,0,0.2);
+        }
+
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            color: #c7254e;
+        }
+
+        .formula-block {
+            background: #f8f9fa;
+            border-left: 4px solid #2E86AB;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+
+        .formula-block h4 {
+            color: #2E86AB;
+            margin-bottom: 8px;
+        }
+
+        .formula-block code {
+            display: block;
+            background: white;
+            padding: 10px;
+            margin-top: 8px;
+            border-radius: 3px;
+            font-size: 1em;
+        }
+
+        ul, ol {
+            margin-left: 25px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .tip-box {
+            background: #fff3cd;
+            border-left: 4px solid #F18F01;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .tip-box strong {
+            color: #F18F01;
+        }
+
+        .checklist {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .checklist li:before {
+            content: "☐ ";
+            color: #2E86AB;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .print-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #2E86AB;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+
+        .print-btn:hover {
+            background: #1a5278;
+        }
+
+        @media print {
+            .print-btn { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <button class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
+
+    <div class="container">
+        <div class="header">
+            <h1>📊 Quick Reference Guide</h1>
+            <p>Titanic Dashboard Workshop - Shortcuts & Formulas Cheat Sheet</p>
+        </div>
+
+        <!-- SHORTCUTS SECTION -->
+        <div class="section">
+            <h2>⌨️ Essential Excel Shortcuts</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Action</th>
+                        <th>Windows</th>
+                        <th>Mac</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Select All Data</td>
+                        <td><kbd>Ctrl + A</kbd></td>
+                        <td><kbd>Cmd + A</kbd></td>
+                    </tr>
+                    <tr>
+                        <td>Copy</td>
+                        <td><kbd>Ctrl + C</kbd></td>
+                        <td><kbd>Cmd + C</kbd></td>
+                    </tr>
+                    <tr>
+                        <td>Paste</td>
+                        <td><kbd>Ctrl + V</kbd></td>
+                        <td><kbd>Cmd + V</kbd></td>
+                    </tr>
+                    <tr>
+                        <td>Paste Special (Values)</td>
+                        <td><kbd>Alt + E + S + V</kbd></td>
+                        <td><kbd>Cmd + Ctrl + V</kbd></td>
+                    </tr>
+                    <tr>
+                        <td>Fill Down</td>
+                        <td><kbd>Ctrl + D</kbd></td>
+                        <td><kbd>Cmd + D</kbd></td>
+                    </tr>
+                    <tr>
+                        <td>Create Table</td>
+                        <td><kbd>Ctrl + T</kbd></td>
+                        <td><kbd>Cmd + T</kbd></td>
+                    </tr>
+                    <tr>
+                        <td>Apply Filter</td>
+                        <td><kbd>Ctrl + Shift + L</kbd></td>
+                        <td><kbd>Cmd + Shift + F</kbd></td>
+                    </tr>
+                    <tr>
+                        <td>Create Pivot Table</td>
+                        <td><kbd>Alt + N + V</kbd></td>
+                        <td><kbd>Cmd + Option + P</kbd></td>
+                    </tr>
+                    <tr>
+                        <td>Insert Chart</td>
+                        <td><kbd>Alt + F1</kbd></td>
+                        <td><kbd>Fn + Option + F1</kbd></td>
+                    </tr>
+                    <tr>
+                        <td>Refresh Pivot Table</td>
+                        <td><kbd>Alt + F5</kbd></td>
+                        <td><kbd>Cmd + Option + R</kbd></td>
+                    </tr>
+                    <tr>
+                        <td>Format Cells</td>
+                        <td><kbd>Ctrl + 1</kbd></td>
+                        <td><kbd>Cmd + 1</kbd></td>
+                    </tr>
+                    <tr>
+                        <td>Find</td>
+                        <td><kbd>Ctrl + F</kbd></td>
+                        <td><kbd>Cmd + F</kbd></td>
+                    </tr>
+                    <tr>
+                        <td>Replace</td>
+                        <td><kbd>Ctrl + H</kbd></td>
+                        <td><kbd>Cmd + H</kbd></td>
+                    </tr>
+                    <tr>
+                        <td>Save</td>
+                        <td><kbd>Ctrl + S</kbd></td>
+                        <td><kbd>Cmd + S</kbd></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- FORMULAS SECTION -->
+        <div class="section page-break">
+            <h2>📐 Essential Formulas</h2>
+
+            <h3>Data Cleaning Formulas</h3>
+
+            <div class="formula-block">
+                <h4>Check for Missing Values</h4>
+                <code>=IF(ISBLANK(A2),"Missing","Present")</code>
+                <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Use this to identify blank cells in your dataset</p>
+            </div>
+
+            <div class="formula-block">
+                <h4>Fill Missing Ages with Average</h4>
+                <code>=IF(ISBLANK(E2),AVERAGE(E:E),E2)</code>
+                <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Replace blank age values with the column average</p>
+            </div>
+
+            <div class="formula-block">
+                <h4>Create Age Groups</h4>
+                <code>=IF(E2<18,"Child",IF(E2<60,"Adult","Senior"))</code>
+                <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Categorize ages into Child, Adult, or Senior groups</p>
+            </div>
+
+            <div class="formula-block">
+                <h4>Convert Binary to Text</h4>
+                <code>=IF(B2=1,"Survived","Did Not Survive")</code>
+                <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Convert 0/1 values to readable text</p>
+            </div>
+
+            <div class="formula-block">
+                <h4>Convert Port Codes to Names</h4>
+                <code>=IF(I2="C","Cherbourg",IF(I2="S","Southampton","Queenstown"))</code>
+                <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Transform port codes (C/S/Q) into full names</p>
+            </div>
+
+            <h3>Analysis Formulas</h3>
+
+            <div class="formula-block">
+                <h4>Count with Multiple Criteria</h4>
+                <code>=COUNTIFS(B:B,1,D:D,"female")</code>
+                <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Count survivors who are female</p>
+            </div>
+
+            <div class="formula-block">
+                <h4>Calculate Survival Rate</h4>
+                <code>=SUMIF(D:D,"male",B:B)/COUNTIF(D:D,"male")</code>
+                <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Calculate survival rate for males</p>
+            </div>
+
+            <div class="formula-block">
+                <h4>VLOOKUP Example</h4>
+                <code>=VLOOKUP(C2,ClassTable,2,FALSE)</code>
+                <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Look up class descriptions from a reference table</p>
+            </div>
+
+            <div class="formula-block">
+                <h4>Handle Errors</h4>
+                <code>=IFERROR(your_formula,0)</code>
+                <p style="margin-top: 8px; font-size: 0.9em; color: #666;">Prevent error messages from appearing</p>
+            </div>
+        </div>
+
+        <!-- PIVOT TABLES SECTION -->
+        <div class="section page-break">
+            <h2>📊 Pivot Table Quick Guide</h2>
+
+            <h3>Creating a Pivot Table</h3>
+            <ol>
+                <li>Select your data range (including headers)</li>
+                <li>Go to <strong>Insert → PivotTable</strong></li>
+                <li>Choose <strong>New Worksheet</strong></li>
+                <li>Click OK</li>
+            </ol>
+
+            <h3>Pivot Table Field Areas</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Area</th>
+                        <th>Purpose</th>
+                        <th>Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Rows</strong></td>
+                        <td>Categories to analyze</td>
+                        <td>Sex, Pclass, Age_Group</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Columns</strong></td>
+                        <td>Data to compare across</td>
+                        <td>Survival_Status</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Values</strong></td>
+                        <td>Numbers to calculate</td>
+                        <td>Count of PassengerId</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Filters</strong></td>
+                        <td>Top-level filters</td>
+                        <td>Pclass, Embarked</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Show Values As Options</h3>
+            <ul>
+                <li><strong>% of Row Total:</strong> Compare within categories</li>
+                <li><strong>% of Column Total:</strong> Compare down columns</li>
+                <li><strong>% of Grand Total:</strong> Show proportion of whole</li>
+            </ul>
+
+            <div class="tip-box">
+                <strong>💡 Pro Tip:</strong> To show percentages, right-click on any value in the pivot table → Show Values As → % of Row Total
+            </div>
+        </div>
+
+        <!-- CHARTS SECTION -->
+        <div class="section">
+            <h2>📈 Chart Selection Guide</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Chart Type</th>
+                        <th>Best For</th>
+                        <th>When to Use</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Column Chart</strong></td>
+                        <td>Comparison</td>
+                        <td>Compare values across categories (Gender, Class)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Bar Chart</strong></td>
+                        <td>Comparison (horizontal)</td>
+                        <td>Long category names or many categories</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Stacked Column/Bar</strong></td>
+                        <td>Part-to-whole comparison</td>
+                        <td>Show survival vs death within each group</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Line Chart</strong></td>
+                        <td>Trends over time</td>
+                        <td>Show changes across time periods</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pie Chart</strong></td>
+                        <td>Proportions</td>
+                        <td>Show parts of a whole (max 5-6 slices)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Scatter Plot</strong></td>
+                        <td>Relationships</td>
+                        <td>Show correlation between two variables</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Chart Formatting Checklist</h3>
+            <ul class="checklist">
+                <li>Add clear, descriptive title</li>
+                <li>Remove unnecessary gridlines</li>
+                <li>Add data labels for key values</li>
+                <li>Use consistent colors across charts</li>
+                <li>Format axes with appropriate units</li>
+                <li>Remove legend if only one data series</li>
+                <li>Ensure text is readable (min 10pt font)</li>
+            </ul>
+        </div>
+
+        <!-- DASHBOARD SECTION -->
+        <div class="section page-break">
+            <h2>🎨 Dashboard Design Guide</h2>
+
+            <h3>Layout Structure</h3>
+            <ul>
+                <li><strong>Header Zone:</strong> Title, subtitle, and key metrics</li>
+                <li><strong>Slicer Zone:</strong> Interactive filters on the left</li>
+                <li><strong>Chart Zone:</strong> Main visualizations in a grid</li>
+                <li><strong>Insights Zone:</strong> Text box with findings</li>
+                <li><strong>Footer Zone:</strong> Data source and author info</li>
+            </ul>
+
+            <h3>Adding Slicers</h3>
+            <ol>
+                <li>Click on any pivot table</li>
+                <li>Go to <strong>PivotTable Analyze → Insert Slicer</strong></li>
+                <li>Select fields to add as slicers</li>
+                <li>Right-click slicer → <strong>Report Connections</strong></li>
+                <li>Connect to all relevant pivot tables</li>
+            </ol>
+
+            <h3>Professional Touches</h3>
+            <ul class="checklist">
+                <li>Hide gridlines: View → Uncheck Gridlines</li>
+                <li>Use consistent color scheme</li>
+                <li>Add white space between elements</li>
+                <li>Include key metrics at the top</li>
+                <li>Add data source citation</li>
+                <li>Include your name and date</li>
+                <li>Test all slicer connections</li>
+            </ul>
+
+            <div class="tip-box">
+                <strong>💡 Color Scheme Suggestion:</strong> Primary (#2E86AB), Secondary (#A23B72), Accent (#F18F01), Success (#4CAF50), Danger (#C73E1D)
+            </div>
+        </div>
+
+        <!-- TROUBLESHOOTING SECTION -->
+        <div class="section">
+            <h2>🔧 Common Issues & Solutions</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Problem</th>
+                        <th>Solution</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Pivot table not updating</td>
+                        <td>Right-click pivot → Refresh or press <kbd>Alt + F5</kbd></td>
+                    </tr>
+                    <tr>
+                        <td>Slicer not affecting charts</td>
+                        <td>Right-click slicer → Report Connections → Check all pivot tables</td>
+                    </tr>
+                    <tr>
+                        <td>Formula shows as text</td>
+                        <td>Check cell format (should be General, not Text). Remove leading apostrophe.</td>
+                    </tr>
+                    <tr>
+                        <td>#DIV/0! error</td>
+                        <td>Wrap formula in IFERROR: <code>=IFERROR(formula,0)</code></td>
+                    </tr>
+                    <tr>
+                        <td>Chart labels overlapping</td>
+                        <td>Right-click axis → Format Axis → Adjust text angle or reduce font size</td>
+                    </tr>
+                    <tr>
+                        <td>Can't create pivot on new sheet</td>
+                        <td>Save as .xlsx (not .csv). CSV doesn't support multiple sheets.</td>
+                    </tr>
+                    <tr>
+                        <td>Missing data in pivot</td>
+                        <td>Check your data range. Refresh pivot table.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- COLUMN STRUCTURE -->
+        <div class="section">
+            <h2>📋 Final Column Structure</h2>
+            <p>After completing all data cleaning steps, your dataset should have these columns:</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Column</th>
+                        <th>Name</th>
+                        <th>Data Type</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>A</td>
+                        <td>PassengerId</td>
+                        <td>Number</td>
+                        <td>Unique identifier</td>
+                    </tr>
+                    <tr>
+                        <td>B</td>
+                        <td>Survived</td>
+                        <td>0 or 1</td>
+                        <td>0 = No, 1 = Yes</td>
+                    </tr>
+                    <tr>
+                        <td>C</td>
+                        <td>Pclass</td>
+                        <td>1, 2, or 3</td>
+                        <td>Ticket class</td>
+                    </tr>
+                    <tr>
+                        <td>D</td>
+                        <td>Sex</td>
+                        <td>male/female</td>
+                        <td>Gender</td>
+                    </tr>
+                    <tr>
+                        <td>E</td>
+                        <td>Age</td>
+                        <td>Number</td>
+                        <td>Age in years (no blanks)</td>
+                    </tr>
+                    <tr>
+                        <td>F</td>
+                        <td>SibSp</td>
+                        <td>Number</td>
+                        <td>Siblings/Spouses aboard</td>
+                    </tr>
+                    <tr>
+                        <td>G</td>
+                        <td>Parch</td>
+                        <td>Number</td>
+                        <td>Parents/Children aboard</td>
+                    </tr>
+                    <tr>
+                        <td>H</td>
+                        <td>Fare</td>
+                        <td>Decimal</td>
+                        <td>Ticket price</td>
+                    </tr>
+                    <tr>
+                        <td>I</td>
+                        <td>Embarked</td>
+                        <td>C, Q, or S</td>
+                        <td>Port of embarkation</td>
+                    </tr>
+                    <tr>
+                        <td>J</td>
+                        <td>Age_Group</td>
+                        <td>Text</td>
+                        <td>Child/Adult/Senior</td>
+                    </tr>
+                    <tr>
+                        <td>K</td>
+                        <td>Survival_Status</td>
+                        <td>Text</td>
+                        <td>Survived/Did Not Survive</td>
+                    </tr>
+                    <tr>
+                        <td>L</td>
+                        <td>Port</td>
+                        <td>Text</td>
+                        <td>Cherbourg/Southampton/Queenstown</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="tip-box">
+                <strong>✅ Final Check:</strong> You should have 12 columns and approximately 889 rows after cleaning.
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div style="margin-top: 60px; padding-top: 20px; border-top: 2px solid #e0e0e0; text-align: center; color: #666;">
+            <p><strong>Titanic Dashboard Workshop - Quick Reference Guide</strong></p>
+            <p>Data Storytelling with Excel | Version 1.0</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">For more resources, visit the workshop materials section</p>
+        </div>
+    </div>
+</body>
+</html>

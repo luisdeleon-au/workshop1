@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>50 Must-Know Excel Formulas</title>
+    <style>
+        @media print {
+            body { margin: 0; }
+            .page-break { page-break-before: always; }
+            .no-print { display: none; }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2E86AB, #1a5278);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .print-btn {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: white;
+            color: #2E86AB;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .print-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .toc {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 40px;
+            border-left: 5px solid #2E86AB;
+        }
+
+        .toc h2 {
+            color: #2E86AB;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .toc-item {
+            background: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            border-left: 3px solid #A23B72;
+            font-weight: 500;
+        }
+
+        .category {
+            margin-bottom: 50px;
+        }
+
+        .category-header {
+            background: linear-gradient(135deg, #A23B72, #6b2850);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .category-header h2 {
+            font-size: 2em;
+            margin: 0;
+        }
+
+        .category-icon {
+            font-size: 2.5em;
+        }
+
+        .formula-card {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 5px solid #2E86AB;
+            transition: all 0.3s ease;
+        }
+
+        .formula-card:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transform: translateX(5px);
+        }
+
+        .formula-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .formula-number {
+            background: #2E86AB;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .formula-title {
+            color: #2E86AB;
+            font-size: 1.5em;
+            font-weight: 600;
+        }
+
+        .formula-code {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            margin: 15px 0;
+            overflow-x: auto;
+            position: relative;
+        }
+
+        .syntax-highlight {
+            color: #9cdcfe;
+        }
+
+        .formula-description {
+            color: #555;
+            margin: 15px 0;
+            line-height: 1.8;
+        }
+
+        .example-section {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+
+        .example-title {
+            color: #A23B72;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .example-content {
+            color: #666;
+            font-style: italic;
+        }
+
+        .tip-box {
+            background: #fff3cd;
+            border-left: 4px solid #F18F01;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 4px;
+        }
+
+        .tip-box strong {
+            color: #F18F01;
+        }
+
+        .difficulty-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .beginner {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .intermediate {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .advanced {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .use-cases {
+            margin-top: 15px;
+            padding: 15px;
+            background: #e7f3ff;
+            border-radius: 5px;
+        }
+
+        .use-cases h4 {
+            color: #2E86AB;
+            margin-bottom: 10px;
+        }
+
+        .use-cases ul {
+            margin-left: 20px;
+            color: #555;
+        }
+
+        .use-cases li {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <button class="print-btn no-print" onclick="window.print()">🖨️ Print / Save as PDF</button>
+
+    <div class="container">
+        <div class="header">
+            <h1>50 Must-Know Excel Formulas</h1>
+            <p>Your Complete Reference Guide to Excel Mastery</p>
+        </div>
+
+        <div class="content">
+            <!-- Table of Contents -->
+            <div class="toc">
+                <h2>📚 Table of Contents</h2>
+                <div class="toc-grid">
+                    <div class="toc-item">1-10: Basic Calculations</div>
+                    <div class="toc-item">11-20: Logical Functions</div>
+                    <div class="toc-item">21-30: Lookup & Reference</div>
+                    <div class="toc-item">31-40: Text Functions</div>
+                    <div class="toc-item">41-50: Date & Advanced</div>
+                </div>
+            </div>
+
+            <!-- CATEGORY 1: BASIC CALCULATIONS -->
+            <div class="category">
+                <div class="category-header">
+                    <span class="category-icon">🔢</span>
+                    <h2>Basic Calculations (1-10)</h2>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">1</div>
+                        <div>
+                            <span class="formula-title">SUM</span>
+                            <span class="difficulty-badge beginner">Beginner</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=SUM(<span class="syntax-highlight">A1:A10</span>)</div>
+                    <div class="formula-description">
+                        Adds up all numbers in a range. The most fundamental Excel function.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=SUM(B2:B50) adds all sales from row 2 to 50</div>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">2</div>
+                        <div>
+                            <span class="formula-title">AVERAGE</span>
+                            <span class="difficulty-badge beginner">Beginner</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=AVERAGE(<span class="syntax-highlight">A1:A10</span>)</div>
+                    <div class="formula-description">
+                        Calculates the arithmetic mean of numbers. Ignores text and blank cells.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=AVERAGE(C2:C100) finds the average test score</div>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">3</div>
+                        <div>
+                            <span class="formula-title">COUNT</span>
+                            <span class="difficulty-badge beginner">Beginner</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=COUNT(<span class="syntax-highlight">A1:A10</span>)</div>
+                    <div class="formula-description">
+                        Counts how many cells contain numbers. Useful for finding data points.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=COUNT(D2:D1000) counts how many sales entries exist</div>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">4</div>
+                        <div>
+                            <span class="formula-title">MAX</span>
+                            <span class="difficulty-badge beginner">Beginner</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=MAX(<span class="syntax-highlight">A1:A10</span>)</div>
+                    <div class="formula-description">
+                        Returns the largest number in a range.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=MAX(E2:E500) finds the highest sales amount</div>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">5</div>
+                        <div>
+                            <span class="formula-title">MIN</span>
+                            <span class="difficulty-badge beginner">Beginner</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=MIN(<span class="syntax-highlight">A1:A10</span>)</div>
+                    <div class="formula-description">
+                        Returns the smallest number in a range.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=MIN(F2:F500) finds the lowest price</div>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">6</div>
+                        <div>
+                            <span class="formula-title">COUNTA</span>
+                            <span class="difficulty-badge beginner">Beginner</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=COUNTA(<span class="syntax-highlight">A1:A10</span>)</div>
+                    <div class="formula-description">
+                        Counts non-empty cells. Works with text and numbers.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=COUNTA(A2:A1000) counts how many names are in the list</div>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">7</div>
+                        <div>
+                            <span class="formula-title">ROUND</span>
+                            <span class="difficulty-badge beginner">Beginner</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=ROUND(<span class="syntax-highlight">A1, 2</span>)</div>
+                    <div class="formula-description">
+                        Rounds a number to specified decimal places. Second argument is number of decimals.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=ROUND(G2, 2) rounds 15.6789 to 15.68</div>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">8</div>
+                        <div>
+                            <span class="formula-title">SUMIF</span>
+                            <span class="difficulty-badge intermediate">Intermediate</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=SUMIF(<span class="syntax-highlight">range, criteria, sum_range</span>)</div>
+                    <div class="formula-description">
+                        Adds numbers that meet a specific condition.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=SUMIF(A2:A100, "Apple", B2:B100) sums sales only for Apple products</div>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">9</div>
+                        <div>
+                            <span class="formula-title">AVERAGEIF</span>
+                            <span class="difficulty-badge intermediate">Intermediate</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=AVERAGEIF(<span class="syntax-highlight">range, criteria, average_range</span>)</div>
+                    <div class="formula-description">
+                        Calculates average of cells that meet a condition.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=AVERAGEIF(C2:C100, ">50", D2:D100) averages scores above 50</div>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">10</div>
+                        <div>
+                            <span class="formula-title">COUNTIF</span>
+                            <span class="difficulty-badge intermediate">Intermediate</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=COUNTIF(<span class="syntax-highlight">range, criteria</span>)</div>
+                    <div class="formula-description">
+                        Counts cells that meet a specific condition.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=COUNTIF(E2:E500, "Complete") counts completed tasks</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CATEGORY 2: LOGICAL FUNCTIONS -->
+            <div class="category page-break">
+                <div class="category-header">
+                    <span class="category-icon">🧠</span>
+                    <h2>Logical Functions (11-20)</h2>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">11</div>
+                        <div>
+                            <span class="formula-title">IF</span>
+                            <span class="difficulty-badge beginner">Beginner</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=IF(<span class="syntax-highlight">condition, value_if_true, value_if_false</span>)</div>
+                    <div class="formula-description">
+                        The most powerful decision-making function. Returns different values based on whether a condition is true or false.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=IF(A2>100, "High", "Low") labels values above 100 as "High"</div>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">12</div>
+                        <div>
+                            <span class="formula-title">AND</span>
+                            <span class="difficulty-badge intermediate">Intermediate</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=AND(<span class="syntax-highlight">condition1, condition2, ...</span>)</div>
+                    <div class="formula-description">
+                        Returns TRUE only if ALL conditions are true.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=IF(AND(B2>50, C2="Yes"), "Qualified", "Not Qualified")</div>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">13</div>
+                        <div>
+                            <span class="formula-title">OR</span>
+                            <span class="difficulty-badge intermediate">Intermediate</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=OR(<span class="syntax-highlight">condition1, condition2, ...</span>)</div>
+                    <div class="formula-description">
+                        Returns TRUE if ANY condition is true.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=IF(OR(D2="Urgent", E2>1000), "Priority", "Normal")</div>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">14</div>
+                        <div>
+                            <span class="formula-title">NOT</span>
+                            <span class="difficulty-badge intermediate">Intermediate</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=NOT(<span class="syntax-highlight">condition</span>)</div>
+                    <div class="formula-description">
+                        Reverses the logic. Turns TRUE to FALSE and vice versa.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=IF(NOT(F2=""), "Has Value", "Empty")</div>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">15</div>
+                        <div>
+                            <span class="formula-title">IFERROR</span>
+                            <span class="difficulty-badge intermediate">Intermediate</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=IFERROR(<span class="syntax-highlight">formula, value_if_error</span>)</div>
+                    <div class="formula-description">
+                        Catches errors and displays a custom message instead.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=IFERROR(A2/B2, "Cannot divide") prevents #DIV/0! errors</div>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">16</div>
+                        <div>
+                            <span class="formula-title">ISBLANK</span>
+                            <span class="difficulty-badge beginner">Beginner</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=ISBLANK(<span class="syntax-highlight">cell</span>)</div>
+                    <div class="formula-description">
+                        Checks if a cell is empty. Returns TRUE if blank.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=IF(ISBLANK(G2), "Missing", "Present")</div>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">17</div>
+                        <div>
+                            <span class="formula-title">IFS</span>
+                            <span class="difficulty-badge advanced">Advanced</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=IFS(<span class="syntax-highlight">condition1, value1, condition2, value2, ...</span>)</div>
+                    <div class="formula-description">
+                        Tests multiple conditions without nesting IFs. Excel 2016+.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=IFS(A2<60, "F", A2<70, "D", A2<80, "C", A2<90, "B", A2<=100, "A")</div>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">18</div>
+                        <div>
+                            <span class="formula-title">SWITCH</span>
+                            <span class="difficulty-badge advanced">Advanced</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=SWITCH(<span class="syntax-highlight">value, match1, result1, match2, result2, ...</span>)</div>
+                    <div class="formula-description">
+                        Matches a value against multiple options. Cleaner than nested IFs for exact matches.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=SWITCH(B2, 1, "Jan", 2, "Feb", 3, "Mar", "Unknown")</div>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">19</div>
+                        <div>
+                            <span class="formula-title">SUMIFS</span>
+                            <span class="difficulty-badge advanced">Advanced</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=SUMIFS(<span class="syntax-highlight">sum_range, criteria_range1, criteria1, ...</span>)</div>
+                    <div class="formula-description">
+                        Sums based on multiple conditions. More powerful than SUMIF.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=SUMIFS(D2:D100, A2:A100, "Apple", B2:B100, ">50") sums Apple sales over 50</div>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">20</div>
+                        <div>
+                            <span class="formula-title">COUNTIFS</span>
+                            <span class="difficulty-badge advanced">Advanced</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=COUNTIFS(<span class="syntax-highlight">criteria_range1, criteria1, criteria_range2, criteria2, ...</span>)</div>
+                    <div class="formula-description">
+                        Counts cells that meet multiple conditions.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=COUNTIFS(C2:C100, ">=18", D2:D100, "Female") counts adult females</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CATEGORY 3: LOOKUP & REFERENCE -->
+            <div class="category page-break">
+                <div class="category-header">
+                    <span class="category-icon">🔍</span>
+                    <h2>Lookup & Reference (21-30)</h2>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">21</div>
+                        <div>
+                            <span class="formula-title">VLOOKUP</span>
+                            <span class="difficulty-badge intermediate">Intermediate</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=VLOOKUP(<span class="syntax-highlight">lookup_value, table_array, col_index_num, [range_lookup]</span>)</div>
+                    <div class="formula-description">
+                        Looks up a value in the first column and returns a value from a specified column. The most popular lookup function.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=VLOOKUP(A2, PriceTable, 3, FALSE) finds product price from a table</div>
+                    </div>
+                    <div class="tip-box">
+                        <strong>Tip:</strong> Always use FALSE for exact matches to avoid unexpected results.
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">22</div>
+                        <div>
+                            <span class="formula-title">HLOOKUP</span>
+                            <span class="difficulty-badge intermediate">Intermediate</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=HLOOKUP(<span class="syntax-highlight">lookup_value, table_array, row_index_num, [range_lookup]</span>)</div>
+                    <div class="formula-description">
+                        Horizontal lookup. Searches in the first row and returns from a specified row below.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=HLOOKUP("March", A1:M5, 3, FALSE) finds March data from row 3</div>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">23</div>
+                        <div>
+                            <span class="formula-title">XLOOKUP</span>
+                            <span class="difficulty-badge advanced">Advanced</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=XLOOKUP(<span class="syntax-highlight">lookup_value, lookup_array, return_array, [if_not_found]</span>)</div>
+                    <div class="formula-description">
+                        Modern replacement for VLOOKUP. More flexible and powerful. Excel 365 only.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=XLOOKUP(A2, Names, Prices, "Not Found") can search any direction</div>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">24</div>
+                        <div>
+                            <span class="formula-title">INDEX</span>
+                            <span class="difficulty-badge intermediate">Intermediate</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=INDEX(<span class="syntax-highlight">array, row_num, [col_num]</span>)</div>
+                    <div class="formula-description">
+                        Returns a value from a specific position in a range.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=INDEX(A1:C10, 5, 2) returns value from row 5, column 2 of the range</div>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">25</div>
+                        <div>
+                            <span class="formula-title">MATCH</span>
+                            <span class="difficulty-badge intermediate">Intermediate</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=MATCH(<span class="syntax-highlight">lookup_value, lookup_array, [match_type]</span>)</div>
+                    <div class="formula-description">
+                        Finds the position of a value in a range. Often combined with INDEX.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=MATCH("Apple", A1:A100, 0) returns the row number where "Apple" appears</div>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">26</div>
+                        <div>
+                            <span class="formula-title">INDEX-MATCH</span>
+                            <span class="difficulty-badge advanced">Advanced</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=INDEX(<span class="syntax-highlight">return_range, MATCH(lookup_value, lookup_range, 0)</span>)</div>
+                    <div class="formula-description">
+                        More powerful than VLOOKUP. Can look left and is more flexible.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=INDEX(C2:C100, MATCH(E2, A2:A100, 0)) looks up any column direction</div>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">27</div>
+                        <div>
+                            <span class="formula-title">OFFSET</span>
+                            <span class="difficulty-badge advanced">Advanced</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=OFFSET(<span class="syntax-highlight">reference, rows, cols, [height], [width]</span>)</div>
+                    <div class="formula-description">
+                        Returns a reference to a range offset from a starting cell.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=SUM(OFFSET(A1, 0, 0, 5, 1)) sums 5 cells starting from A1</div>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">28</div>
+                        <div>
+                            <span class="formula-title">INDIRECT</span>
+                            <span class="difficulty-badge advanced">Advanced</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=INDIRECT(<span class="syntax-highlight">text_reference</span>)</div>
+                    <div class="formula-description">
+                        Converts text into a cell reference. Useful for dynamic references.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=INDIRECT("A"&ROW()) references cell A with current row number</div>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">29</div>
+                        <div>
+                            <span class="formula-title">CHOOSE</span>
+                            <span class="difficulty-badge intermediate">Intermediate</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=CHOOSE(<span class="syntax-highlight">index_num, value1, value2, ...</span>)</div>
+                    <div class="formula-description">
+                        Returns a value from a list based on position number.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=CHOOSE(2, "Red", "Blue", "Green") returns "Blue"</div>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">30</div>
+                        <div>
+                            <span class="formula-title">ROW / COLUMN</span>
+                            <span class="difficulty-badge beginner">Beginner</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=ROW(<span class="syntax-highlight">[reference]</span>)  or  =COLUMN(<span class="syntax-highlight">[reference]</span>)</div>
+                    <div class="formula-description">
+                        Returns the row or column number of a reference.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=ROW() returns the current row number. =COLUMN(C1) returns 3</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CATEGORY 4: TEXT FUNCTIONS -->
+            <div class="category page-break">
+                <div class="category-header">
+                    <span class="category-icon">📝</span>
+                    <h2>Text Functions (31-40)</h2>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">31</div>
+                        <div>
+                            <span class="formula-title">CONCATENATE / CONCAT</span>
+                            <span class="difficulty-badge beginner">Beginner</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=CONCAT(<span class="syntax-highlight">text1, text2, ...</span>)  or  =A1&" "&B1</div>
+                    <div class="formula-description">
+                        Joins multiple text strings together. & operator is simpler.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=A2&" "&B2 combines first and last name with space</div>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">32</div>
+                        <div>
+                            <span class="formula-title">LEFT</span>
+                            <span class="difficulty-badge beginner">Beginner</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=LEFT(<span class="syntax-highlight">text, num_chars</span>)</div>
+                    <div class="formula-description">
+                        Extracts specified number of characters from the start of text.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=LEFT(A2, 5) extracts first 5 characters from cell A2</div>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">33</div>
+                        <div>
+                            <span class="formula-title">RIGHT</span>
+                            <span class="difficulty-badge beginner">Beginner</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=RIGHT(<span class="syntax-highlight">text, num_chars</span>)</div>
+                    <div class="formula-description">
+                        Extracts specified number of characters from the end of text.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=RIGHT(A2, 4) extracts last 4 characters (like year from date string)</div>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">34</div>
+                        <div>
+                            <span class="formula-title">MID</span>
+                            <span class="difficulty-badge intermediate">Intermediate</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=MID(<span class="syntax-highlight">text, start_num, num_chars</span>)</div>
+                    <div class="formula-description">
+                        Extracts characters from the middle of text starting at a position.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=MID(A2, 6, 3) extracts 3 characters starting from position 6</div>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">35</div>
+                        <div>
+                            <span class="formula-title">LEN</span>
+                            <span class="difficulty-badge beginner">Beginner</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=LEN(<span class="syntax-highlight">text</span>)</div>
+                    <div class="formula-description">
+                        Returns the number of characters in text.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=LEN(A2) counts characters in cell A2</div>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">36</div>
+                        <div>
+                            <span class="formula-title">UPPER / LOWER / PROPER</span>
+                            <span class="difficulty-badge beginner">Beginner</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=UPPER(<span class="syntax-highlight">text</span>)  /  =LOWER(<span class="syntax-highlight">text</span>)  /  =PROPER(<span class="syntax-highlight">text</span>)</div>
+                    <div class="formula-description">
+                        Converts text to uppercase, lowercase, or proper case (title case).
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=PROPER("john smith") returns "John Smith"</div>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">37</div>
+                        <div>
+                            <span class="formula-title">TRIM</span>
+                            <span class="difficulty-badge beginner">Beginner</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=TRIM(<span class="syntax-highlight">text</span>)</div>
+                    <div class="formula-description">
+                        Removes extra spaces from text, leaving only single spaces between words.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=TRIM(A2) cleans up messy imported data with extra spaces</div>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">38</div>
+                        <div>
+                            <span class="formula-title">SUBSTITUTE</span>
+                            <span class="difficulty-badge intermediate">Intermediate</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=SUBSTITUTE(<span class="syntax-highlight">text, old_text, new_text, [instance_num]</span>)</div>
+                    <div class="formula-description">
+                        Replaces specific text with new text. Case-sensitive.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=SUBSTITUTE(A2, "Street", "St") replaces "Street" with "St"</div>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">39</div>
+                        <div>
+                            <span class="formula-title">FIND / SEARCH</span>
+                            <span class="difficulty-badge intermediate">Intermediate</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=FIND(<span class="syntax-highlight">find_text, within_text, [start_num]</span>)</div>
+                    <div class="formula-description">
+                        Finds position of text within another text. FIND is case-sensitive, SEARCH is not.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=FIND("@", A2) finds position of @ symbol in email</div>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">40</div>
+                        <div>
+                            <span class="formula-title">TEXTJOIN</span>
+                            <span class="difficulty-badge advanced">Advanced</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=TEXTJOIN(<span class="syntax-highlight">delimiter, ignore_empty, text1, [text2], ...</span>)</div>
+                    <div class="formula-description">
+                        Joins multiple text strings with a delimiter. Excel 2016+.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=TEXTJOIN(", ", TRUE, A2:A10) joins all names with commas</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CATEGORY 5: DATE & ADVANCED -->
+            <div class="category page-break">
+                <div class="category-header">
+                    <span class="category-icon">📅</span>
+                    <h2>Date & Advanced Functions (41-50)</h2>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">41</div>
+                        <div>
+                            <span class="formula-title">TODAY / NOW</span>
+                            <span class="difficulty-badge beginner">Beginner</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=TODAY()  /  =NOW()</div>
+                    <div class="formula-description">
+                        Returns current date (TODAY) or current date and time (NOW). Updates automatically.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=TODAY() returns today's date. =NOW() includes time.</div>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">42</div>
+                        <div>
+                            <span class="formula-title">DATE</span>
+                            <span class="difficulty-badge beginner">Beginner</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=DATE(<span class="syntax-highlight">year, month, day</span>)</div>
+                    <div class="formula-description">
+                        Creates a date from separate year, month, and day values.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=DATE(2025, 10, 1) creates the date October 1, 2025</div>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">43</div>
+                        <div>
+                            <span class="formula-title">YEAR / MONTH / DAY</span>
+                            <span class="difficulty-badge beginner">Beginner</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=YEAR(<span class="syntax-highlight">date</span>)  /  =MONTH(<span class="syntax-highlight">date</span>)  /  =DAY(<span class="syntax-highlight">date</span>)</div>
+                    <div class="formula-description">
+                        Extracts the year, month, or day from a date.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=YEAR(A2) extracts year from date in A2</div>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">44</div>
+                        <div>
+                            <span class="formula-title">DATEDIF</span>
+                            <span class="difficulty-badge intermediate">Intermediate</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=DATEDIF(<span class="syntax-highlight">start_date, end_date, unit</span>)</div>
+                    <div class="formula-description">
+                        Calculates difference between two dates. Units: "Y" (years), "M" (months), "D" (days).
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=DATEDIF(A2, TODAY(), "Y") calculates age in years</div>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">45</div>
+                        <div>
+                            <span class="formula-title">WEEKDAY</span>
+                            <span class="difficulty-badge beginner">Beginner</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=WEEKDAY(<span class="syntax-highlight">date, [return_type]</span>)</div>
+                    <div class="formula-description">
+                        Returns day of week as a number (1-7). Default: Sunday=1.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=WEEKDAY(A2) returns 1 for Sunday, 2 for Monday, etc.</div>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">46</div>
+                        <div>
+                            <span class="formula-title">EOMONTH</span>
+                            <span class="difficulty-badge intermediate">Intermediate</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=EOMONTH(<span class="syntax-highlight">start_date, months</span>)</div>
+                    <div class="formula-description">
+                        Returns the last day of a month, a specified number of months before or after the start date.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=EOMONTH(A2, 0) returns last day of the month for date in A2</div>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">47</div>
+                        <div>
+                            <span class="formula-title">UNIQUE</span>
+                            <span class="difficulty-badge advanced">Advanced</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=UNIQUE(<span class="syntax-highlight">array, [by_col], [exactly_once]</span>)</div>
+                    <div class="formula-description">
+                        Returns unique values from a range. Excel 365 only. Dynamic array formula.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=UNIQUE(A2:A100) returns list of unique names</div>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">48</div>
+                        <div>
+                            <span class="formula-title">FILTER</span>
+                            <span class="difficulty-badge advanced">Advanced</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=FILTER(<span class="syntax-highlight">array, include, [if_empty]</span>)</div>
+                    <div class="formula-description">
+                        Filters a range based on criteria. Excel 365 only. Powerful dynamic array formula.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=FILTER(A2:C100, B2:B100>50, "No results") filters rows where column B > 50</div>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">49</div>
+                        <div>
+                            <span class="formula-title">SORT</span>
+                            <span class="difficulty-badge advanced">Advanced</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=SORT(<span class="syntax-highlight">array, [sort_index], [sort_order], [by_col]</span>)</div>
+                    <div class="formula-description">
+                        Sorts data automatically. Excel 365 only. Dynamic array formula.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=SORT(A2:C100, 2, -1) sorts by column 2 in descending order</div>
+                    </div>
+                </div>
+
+                <div class="formula-card">
+                    <div class="formula-header">
+                        <div class="formula-number">50</div>
+                        <div>
+                            <span class="formula-title">SEQUENCE</span>
+                            <span class="difficulty-badge advanced">Advanced</span>
+                        </div>
+                    </div>
+                    <div class="formula-code">=SEQUENCE(<span class="syntax-highlight">rows, [columns], [start], [step]</span>)</div>
+                    <div class="formula-description">
+                        Generates sequence of numbers. Excel 365 only. Great for creating numbered lists automatically.
+                    </div>
+                    <div class="example-section">
+                        <div class="example-title">Example:</div>
+                        <div class="example-content">=SEQUENCE(10) creates numbers 1 through 10. =SEQUENCE(5, 1, 100, 10) creates 100, 110, 120, 130, 140</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FINAL TIPS SECTION -->
+            <div class="section" style="margin-top: 60px; padding: 40px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 10px; color: white;">
+                <h2 style="color: white; text-align: center; font-size: 2.5em; margin-bottom: 30px;">Pro Tips for Excel Mastery</h2>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;">
+                    <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 8px;">
+                        <h3 style="color: white; margin-bottom: 10px;">🎯 Use F4 for Absolute References</h3>
+                        <p>Press F4 to toggle between $A$1, A$1, $A1, and A1 when editing formulas.</p>
+                    </div>
+
+                    <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 8px;">
+                        <h3 style="color: white; margin-bottom: 10px;">⚡ Master Ctrl+Enter</h3>
+                        <p>Select multiple cells, type formula, press Ctrl+Enter to apply to all at once.</p>
+                    </div>
+
+                    <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 8px;">
+                        <h3 style="color: white; margin-bottom: 10px;">🔍 Use Name Manager</h3>
+                        <p>Name important ranges (Formulas > Name Manager) to make formulas readable.</p>
+                    </div>
+
+                    <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 8px;">
+                        <h3 style="color: white; margin-bottom: 10px;">📊 Array Formulas</h3>
+                        <p>In Excel 365, dynamic arrays spill automatically. In older versions, use Ctrl+Shift+Enter.</p>
+                    </div>
+
+                    <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 8px;">
+                        <h3 style="color: white; margin-bottom: 10px;">💡 Debug with F9</h3>
+                        <p>Select part of formula, press F9 to evaluate just that portion.</p>
+                    </div>
+
+                    <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 8px;">
+                        <h3 style="color: white; margin-bottom: 10px;">🎨 Use Tables</h3>
+                        <p>Convert ranges to tables (Ctrl+T) for structured references and auto-expanding formulas.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div style="margin-top: 60px; padding-top: 30px; border-top: 3px solid #2E86AB; text-align: center; color: #666;">
+                <h3 style="color: #2E86AB; margin-bottom: 15px;">50 Must-Know Excel Formulas</h3>
+                <p style="font-size: 1.1em;">Master these formulas and transform your Excel skills</p>
+                <p style="margin-top: 20px; font-size: 0.9em;">Created for data professionals, analysts, and Excel enthusiasts</p>
+                <p style="margin-top: 10px; font-size: 0.85em; color: #999;">Version 1.0 | 2025</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scroll to sections
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
